@@ -12,10 +12,14 @@ initial begin
 
 
     // Apply test inputs
+    A = 0; B = 0; S = 0; #10;
+    A = 0; B = 0; S = 1; #10;
     A = 0; B = 1; S = 0; #10;
     A = 0; B = 1; S = 1; #10;
     A = 1; B = 0; S = 0; #10;
     A = 1; B = 0; S = 1; #10;
+    A = 1; B = 1; S = 0; #10;
+    A = 1; B = 1; S = 1; #10;
     $finish;
 end 
 initial begin 
