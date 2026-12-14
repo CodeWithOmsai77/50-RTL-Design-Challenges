@@ -1,6 +1,8 @@
+`timescale 1ns / 1ps
+
 module tb_param_mux_4to1;
 
-parameter WIDTH = 8;    
+parameter WIDTH = 8;
 
 reg [WIDTH-1:0] in0;
 reg [WIDTH-1:0] in1;
@@ -25,7 +27,6 @@ param_mux_4to1 #(
 );
 
 initial begin
-
     $dumpfile("param_mux_4to1.vcd");
     $dumpvars(0, tb_param_mux_4to1);
 
@@ -37,37 +38,33 @@ initial begin
     in3 = 8'b11001100;
 
     for (i = 0; i < 4; i = i + 1) begin
-        // Select current input
         Sel = i;
         #10;
 
-
-        case(Sel)
-            2'b00 : expected = in0;
-            2'b01 : expected = in1;
-            2'b10 : expected = in2;
-            2'b11 : expected = in3;
+        case (Sel)
+            2'b00: expected = in0;
+            2'b01: expected = in1;
+            2'b10: expected = in2;
+            2'b11: expected = in3;
         endcase
 
-        // Compare actual output with expected output
         if (Y !== expected) begin
-            $display("FAIL | Sel=%b Expected=%b Actual=%b", Sel, expected, Y);
+            $display("FAIL | Sel=%b Expected=%b Actual=%b",
+                     Sel, expected, Y);
             errors = errors + 1;
         end
-
         else begin
             $display("PASS | Sel=%b Expected=%b Actual=%b",
                      Sel, expected, Y);
         end
     end
 
-    if (errors == 0) begin
-        $display ("Pass : All 4 test cases passed");
-    end
+    if (errors == 0)
+        $display("PASS: All 4 select cases passed for WIDTH=%0d.", WIDTH);
+    else
+        $display("FAIL: %0d test cases failed for WIDTH=%0d.", errors, WIDTH);
 
-    else begin
-        $display ("Fail : 0%d case failed", errors);
-    end
     $finish;
 end
+
 endmodule
