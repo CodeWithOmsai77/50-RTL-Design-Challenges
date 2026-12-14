@@ -25,10 +25,10 @@ In digital logic design, **Karnaugh Map (K-Map) minimization** reduces complex s
 
 ---
 ### 1. GTKWave Waveform
-![GTKWave Simulation Waveform](./images/<your-waveform-screenshot>.png)
+![GTKWave Simulation Waveform](./images/Screenshot%202026-12-14%20115956.png)
 
 ### 2. Console Monitor Output
-![Simulation Console Output](./images/<your-console-screenshot>.png)
+![Simulation Console Output](./images/Screenshot%202026-12-14%20120106.png)
 
 ## How to Run Simulation (Icarus Verilog & GTKWave)
 ---
