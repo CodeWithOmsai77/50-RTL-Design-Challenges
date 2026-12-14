@@ -28,7 +28,7 @@ initial begin
         #5;
 
         // Skip the don't care 
-        if ( i == 1 | i == 3 | i == 9) begin
+        if ( i == 1 || i == 3 || i == 9) begin
             $display ("Minterms = %0d : Don't care (Skipped)", i);
         end
 
@@ -51,7 +51,7 @@ initial begin
     end
 
 if (errors == 0) begin
-    $display ("Pass: All %0d specified casses passed", checked);
+    $display ("Pass: All %0d specified cases passed", checked);
 end
 
 else begin
