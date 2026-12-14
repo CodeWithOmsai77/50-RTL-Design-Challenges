@@ -23,11 +23,20 @@ Parity checking is a lightweight error-detection mechanism that ensures the tota
 | `tb_parity_gen_chk.v` | Self-checking testbench verifying all 256 generator inputs, all 512 checker inputs, and 50 random words with single-bit and double-bit error injection. |
 
 ---
-### 1. GTKWave Waveform
-![GTKWave Simulation Waveform](./images/<your-waveform-screenshot>.png)
 
-### 2. Console Monitor Output
-![Simulation Console Output](./images/<your-console-screenshot>.png)
+## Simulation Results
+
+### 1. Screenshot 1
+![Simulation Screenshot 1](./images/Screenshot%202026-12-13%20214521.png)
+
+### 2. Screenshot 2
+![Simulation Screenshot 2](./images/Screenshot%202026-12-13%20215312.png)
+
+### 3. Screenshot 3
+![Simulation Screenshot 3](./images/Screenshot%202026-12-13%20215439.png)
+
+### 4. Screenshot 4
+![Simulation Screenshot 4](./images/Screenshot%202026-12-13%20215653.png)
 
 ## How to Run Simulation (Icarus Verilog & GTKWave)
 ---
