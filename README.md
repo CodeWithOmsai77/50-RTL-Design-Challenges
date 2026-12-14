@@ -35,10 +35,10 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 
 ### Beginner — Projects 01–20
 
-| No. | Project | Description | RTL / Testbench | Status |
-|---:|---|---|---|---|
-| 01 | [2:1 Multiplexer](./50_RTL_Designs/01_2to1_mux/readme.md) | Selects one of two 1-bit inputs using a select signal | [RTL](./50_RTL_Designs/01_2to1_mux/mux_2to1.v) · [Testbench](./50_RTL_Designs/01_2to1_mux/tb_mux_2to1.v) | In progress |
-| 02 | [8-Bit Even Parity Generator and Checker](./50_RTL_Designs/02_Parity_Gen_Chk/readme.md) | Generates even parity and detects odd-parity received words | [Generator](./50_RTL_Designs/02_Parity_Gen_Chk/parity_gen.v) · [Checker](./50_RTL_Designs/02_Parity_Gen_Chk/parity_chk.v) · [Testbench](./50_RTL_Designs/02_Parity_Gen_Chk/tb_parity_gen_chk.v) | Verified |
+| No. | Project | Description | Opening Link |
+|---:|---|---|---|
+| 01 | 2:1 Multiplexer | Selects one of two 1-bit inputs using a select signal | [Open](./50_RTL_Designs/01_2to1_mux) |
+| 02 | 8-Bit Even Parity Generator and Checker | Generates even parity and detects odd-parity received words | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) |
 
 Project status is based on the implementation and verification evidence available in the repository. A project is not marked complete merely because its RTL compiles or a waveform is generated.
 
