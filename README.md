@@ -42,6 +42,7 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 | 03 | 4-Variable Boolean Function Minimization | Minimizes a Boolean function using K-map don't-care conditions | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) |
 | 04 | 1-to-4 Demultiplexer | Routes one data input to one of four outputs using a 2-bit select input | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) |
 | 05 | Parameterized 4-to-1 Multiplexer | Selects one of four configurable-width data inputs | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) |
+| 06 | 2-to-4 Decoder with Active-High Enable | Decodes a 2-bit input into one of four active-high outputs when enabled | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable) |
 
 Project status is based on the implementation and verification evidence available in the repository. A project is not marked complete merely because its RTL compiles or a waveform is generated.
 
@@ -88,7 +89,8 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── 02_Parity_Gen_Chk/
 │   ├── 03_Boolean_Min_Func4/
 │   ├── 04_1to4_Demultiplexer/
-│   └── 05_Parameterized_4to1_Multiplexer/
+│   ├── 05_Parameterized_4to1_Multiplexer/
+│   └── 06_Decoder_2to4_With_Active_High_Enable/
 ├── challenges/
 │   └── README.md
 ├── docs/
@@ -110,16 +112,16 @@ Each project folder contains its RTL, testbench, README, and relevant simulation
 
 Before marking a challenge complete, check that:
 
-- [x] The implementation follows the project specification.
-- [x] The RTL is synthesizable and uses the required Verilog version.
-- [x] The testbench covers required operating conditions and relevant corner cases.
-- [x] Expected results are calculated independently of the DUT.
-- [x] The testbench automatically reports PASS/FAIL and an error count.
-- [x] Compilation completes without unresolved modules or port mismatches.
-- [x] Simulation completes and the results are reviewed.
-- [x] GTKWave inspection confirms expected signal behavior and timing.
-- [x] A deliberate faulty-DUT test demonstrates that the checker can detect an error, where applicable.
-- [x] Debug findings, test coverage, and known limitations are documented.
+- The implementation follows the project specification.
+- The RTL is synthesizable and uses the required Verilog version.
+- The testbench covers required operating conditions and relevant corner cases.
+- Expected results are calculated independently of the DUT.
+- The testbench automatically reports PASS/FAIL and an error count.
+- Compilation completes without unresolved modules or port mismatches.
+- Simulation completes and the results are reviewed.
+- GTKWave inspection confirms expected signal behavior and timing.
+- A deliberate faulty-DUT test demonstrates that the checker can detect an error, where applicable.
+- Debug findings, test coverage, and known limitations are documented.
 
 Verification claims will state exactly what was tested. Exhaustive verification will only be claimed when every combination in the defined input space has actually been checked.
 
