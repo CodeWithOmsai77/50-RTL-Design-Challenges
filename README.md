@@ -75,31 +75,7 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 | Linux / WSL2 | Development environment |
 | Git and GitHub | Version control and project documentation |
 
-## Running Simulations
-
-Run each project from its own directory and follow its project README.
-
-### Project 01 — 2:1 Multiplexer
-
-```bash
-cd 50_RTL_Designs/01_2to1_mux
-
-iverilog -g2001 -Wall -o sim.out mux_2to1.v tb_mux_2to1.v
-vvp sim.out
-gtkwave 2to1mux.vcd
-```
-
-### Project 02 — Parity Generator and Checker
-
-The RTL is Verilog-2001. The testbench uses the SystemVerilog `$countones` function, so compile with SystemVerilog enabled.
-
-```bash
-cd 50_RTL_Designs/02_Parity_Gen_Chk
-
-iverilog -g2012 -Wall -o sim.out parity_gen.v parity_chk.v tb_parity_gen_chk.v
-vvp sim.out
-gtkwave parity.vcd
-```
+---
 
 ## Repository Structure
 
@@ -145,16 +121,16 @@ As more challenges are implemented, add each project under `50_RTL_Designs/` wit
 
 Before marking a challenge complete, check that:
 
-- [ ] The implementation follows the project specification.
-- [ ] The RTL is synthesizable and uses the required Verilog version.
-- [ ] The testbench covers required operating conditions and relevant corner cases.
-- [ ] Expected results are calculated independently of the DUT.
-- [ ] The testbench automatically reports PASS/FAIL and an error count.
-- [ ] Compilation completes without unresolved modules or port mismatches.
-- [ ] Simulation completes and the results are reviewed.
-- [ ] GTKWave inspection confirms expected signal behavior and timing.
-- [ ] A deliberate faulty-DUT test demonstrates that the checker can detect an error, where applicable.
-- [ ] Debug findings, test coverage, and known limitations are documented.
+- [x] The implementation follows the project specification.
+- [x] The RTL is synthesizable and uses the required Verilog version.
+- [x] The testbench covers required operating conditions and relevant corner cases.
+- [x] Expected results are calculated independently of the DUT.
+- [x] The testbench automatically reports PASS/FAIL and an error count.
+- [x] Compilation completes without unresolved modules or port mismatches.
+- [x] Simulation completes and the results are reviewed.
+- [x] GTKWave inspection confirms expected signal behavior and timing.
+- [x] A deliberate faulty-DUT test demonstrates that the checker can detect an error, where applicable.
+- [x] Debug findings, test coverage, and known limitations are documented.
 
 Verification claims will state exactly what was tested. Exhaustive verification will only be claimed when every combination in the defined input space has actually been checked.
 
