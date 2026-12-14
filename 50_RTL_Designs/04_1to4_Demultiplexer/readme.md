@@ -27,6 +27,14 @@ A Verilog-2001 combinational RTL implementation of a 1-to-4 demultiplexer. The c
 
 The testbench checks all four select values with both possible values of `I`. It independently calculates the expected output, compares it with the DUT using case inequality (`!==`), counts failures, and prints a final PASS/FAIL result.
 
+## Simulation Evidence
+
+### Console and waveform screenshots
+
+![Simulation screenshot 1](./images/Screenshot%202026-12-14%20133633.png)
+
+![Simulation screenshot 2](./images/Screenshot%202026-12-14%20133722.png)
+
 ## Run Simulation
 
 Run these commands from this project directory:
