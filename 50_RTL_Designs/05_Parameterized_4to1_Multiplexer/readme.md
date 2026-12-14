@@ -1,50 +1,56 @@
-# Parameterized 4-to-1 Multiplexer (`Parameterized 4:1 MUX`)
+# Project 05 — Parameterized 4-to-1 Multiplexer
 
-A Verilog implementation of a **Parameterized 4-to-1 Multiplexer (MUX)** that selects one of four `WIDTH`-bit data inputs and routes it to a single `WIDTH`-bit output based on a 2-bit select line (`sel[1:0]`).
+A Verilog-2001 implementation of a 4-to-1 multiplexer whose data-input and output widths are controlled by the `WIDTH` parameter.
 
-## Overview
+## Design Overview
 
-A **Parameterized 4-to-1 Multiplexer** generalizes a standard 4:1 MUX across arbitrary bit widths using a parameter (such as `WIDTH = 4` or `WIDTH = 8`), keeping the select logic (`sel[1:0]`) fixed at 2 bits. Because it is a combinational circuit, any change in the active data input or select lines immediately updates the output without waiting for a clock edge.
+- Four data inputs: `in0`, `in1`, `in2`, and `in3`.
+- One 2-bit select input: `Sel`.
+- One `WIDTH`-bit output: `Y`.
+- Default parameter: `WIDTH = 8`.
+- Combinational implementation using `always @(*)` and `case`.
 
-### Selection & Routing Logic
+Changing `WIDTH` changes the number of bits in each data input and the output. It does not change the number of data inputs or select bits.
 
-| Select (`sel[1:0]`) | Selected Input | Output (`y`) |
-| :---: | :---: | :---: |
-| `2'b00` | Channel `0` (`d0`) | `d0` |
-| `2'b01` | Channel `1` (`d1`) | `d1` |
-| `2'b10` | Channel `2` (`d2`) | `d2` |
-| `2'b11` | Channel `3` (`d3`) | `d3` |
+## Selection Table
 
----
+| Sel | Output |
+|:---:|:---|
+| `2'b00` | `Y = in0` |
+| `2'b01` | `Y = in1` |
+| `2'b10` | `Y = in2` |
+| `2'b11` | `Y = in3` |
 
-## Files in this Directory
+## Files
 
 | File | Description |
-| :--- | :--- |
-| `param_mux_4to1.v` | Parameterized RTL design module for the `WIDTH`-bit 4-to-1 multiplexer. |
-| `tb_param_mux_4to1.v` | Testbench verifying select line combinations (`2'b00` to `2'b11`) and parameterized bus widths. |
-| `images/` | Directory storing simulation waveform and console output screenshots. |
+|---|---|
+| `param_mux_4to1.v` | Parameterized 4-to-1 MUX RTL |
+| `tb_param_mux_4to1.v` | Self-checking testbench |
+| `images/` | Simulation console and waveform evidence |
 
----
+## Testbench
 
-## Simulation Results
+The testbench applies four distinct 8-bit input patterns and checks all four select combinations. It calculates the expected output, compares it with the DUT output using case inequality (`!==`), counts mismatches, and reports the final result.
 
-### 1. Console Monitor Output
-![GTKWave Simulation Waveform](./images/Screenshot%202026-12-14%20194153.png)
+The current testbench default is `WIDTH = 8`. The testbench source uses parameterized signal declarations, but its stimulus patterns are currently 8-bit values. Additional width configurations require suitable stimulus patterns and separate simulation runs.
 
-### 2. GTKWave Waveform
-![Simulation Console Output](./images/Screenshot%202026-12-14%20195307.png)
+## Run Simulation
 
----
-
-## How to Run Simulation (Icarus Verilog & GTKWave)
+From this project directory:
 
 ```bash
-# Compile the design and testbench
-iverilog -o sim.out param_mux_4to1.v tb_param_mux_4to1.v
-
-# Run the simulation
+iverilog -g2001 -Wall -o sim.out param_mux_4to1.v tb_param_mux_4to1.v
 vvp sim.out
-
-# Open the waveform in GTKWave
 gtkwave param_mux_4to1.vcd
+```
+
+## Simulation Evidence
+
+### Console Output
+
+![Simulation console output](./images/Screenshot%202026-12-14%20194153.png)
+
+### GTKWave
+
+![GTKWave waveform](./images/Screenshot%202026-12-14%20195307.png)
