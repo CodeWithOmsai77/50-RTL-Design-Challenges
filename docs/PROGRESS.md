@@ -1,13 +1,13 @@
 # Challenge Progress
 
-Update a project only after its RTL and self-checking testbench have been run and reviewed.
+Update a project only after its RTL and testbench have been run and the results reviewed. Record the actual scope of verification; do not treat compilation alone as completion.
 
 ## Beginner — Projects 01–20
 
 | Project | Name | Status |
 |---:|---|---|
-| 01 | To be completed | Not started |
-| 02 | To be completed | Not started |
+| 01 | 2:1 Multiplexer | In progress |
+| 02 | 8-Bit Even Parity Generator and Checker | Verified |
 | 03 | To be completed | Not started |
 | 04 | To be completed | Not started |
 | 05 | To be completed | Not started |
@@ -66,3 +66,8 @@ Update a project only after its RTL and self-checking testbench have been run an
 | 48 | To be completed | Not started |
 | 49 | To be completed | Not started |
 | 50 | To be completed | Not started |
+
+## Verification Notes
+
+- **Project 01 — 2:1 Multiplexer:** Implementation is present. Keep the status as in progress until the self-checking verification and final review are complete.
+- **Project 02 — Parity Generator and Checker:** Testbench covers all 256 generator input values, all 512 checker input values, and 50 random data trials with valid-word, single-bit-flip, and two-bit-flip checks. Even parity detects odd numbers of flipped bits; two-bit errors can pass undetected, which is a limitation of single-bit parity.
