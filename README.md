@@ -113,11 +113,16 @@ Current tracked layout:
 │   │   ├── mux_2to1.v
 │   │   ├── tb_mux_2to1.v
 │   │   └── readme.md
-│   └── 02_Parity_Gen_Chk/
+│   ├── 02_Parity_Gen_Chk/
+│   │   ├── images/
+│   │   ├── parity_gen.v
+│   │   ├── parity_chk.v
+│   │   ├── tb_parity_gen_chk.v
+│   │   └── readme.md
+│   └── 03_Boolean_Min_Func4/
 │       ├── images/
-│       ├── parity_gen.v
-│       ├── parity_chk.v
-│       ├── tb_parity_gen_chk.v
+│       ├── Boolean_Min_Func.v
+│       ├── tb_Boolean_Min_Func.v
 │       └── readme.md
 ├── challenges/
 │   └── README.md
