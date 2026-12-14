@@ -29,10 +29,10 @@ A **Parameterized 4-to-1 Multiplexer** generalizes a standard 4:1 MUX across arb
 
 ## Simulation Results
 
-### 1. GTKWave Waveform
+### 1. Console Monitor Output
 ![GTKWave Simulation Waveform](./images/Screenshot%202026-12-14%20194153.png)
 
-### 2. Console Monitor Output
+### 2. GTKWave Waveform
 ![Simulation Console Output](./images/Screenshot%202026-12-14%20195307.png)
 
 ---
