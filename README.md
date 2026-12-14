@@ -24,10 +24,10 @@ RTL designs use Verilog-2001. Testbenches may use SystemVerilog features where u
 
 | Level | Project Range | Number of Projects | Verified Complete |
 |---|---:|---:|---:|
-| Beginner | 01–20 | 20 | 2 |
+| Beginner | 01–20 | 20 | 3 |
 | Intermediate | 21–40 | 20 | 0 |
 | Advanced | 41–50 | 10 | 0 |
-| **Total** | **01–50** | **50** | **2** |
+| **Total** | **01–50** | **50** | **3** |
 
 The roadmap moves from fundamental combinational circuits toward arithmetic datapaths, sequential logic, counters, finite-state machines, interfaces, FIFOs, arbitration, and integrated designs. Individual project titles and specifications follow the challenge workbook.
 
@@ -40,6 +40,7 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 | 01 | 2:1 Multiplexer | Selects one of two 1-bit inputs using a select signal | [Open](./50_RTL_Designs/01_2to1_mux) |
 | 02 | 8-Bit Even Parity Generator and Checker | Generates even parity and detects odd-parity received words | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) |
 | 03 | 4-Variable Boolean Function Minimization | Minimizes a Boolean function using K-map don't-care conditions | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) |
+| 04 | 1-to-4 Demultiplexer | Routes one data input to one of four outputs using a 2-bit select input | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) |
 
 Project status is based on the implementation and verification evidence available in the repository. A project is not marked complete merely because its RTL compiles or a waveform is generated.
 
