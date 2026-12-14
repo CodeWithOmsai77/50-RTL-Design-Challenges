@@ -1,51 +1,68 @@
-# 2-to-4 Decoder with Active-High Enable (`2:4 Decoder`)
-
-A Verilog implementation of a **2-to-4 Binary Decoder with an Active-High Enable** that decodes a 2-bit input (`a[1:0]`) into one of four active-high output lines (`y[3:0]`) when enabled (`en = 1'b1`), and forces all outputs low (`4'b0000`) when disabled (`en = 1'b0`).
+# Project 06 — 2-to-4 Decoder with Active-High Enable
 
 ## Overview
 
-A **2-to-4 Decoder** converts a 2-bit binary code into 4 mutually exclusive output lines (one-hot encoding when enabled). Adding an **active-high enable (`en`)** acts as a master gate for the decoder: when `en` is deasserted (`0`), all outputs remain `0` regardless of `a[1:0]`; when `en` is asserted (`1`), the single output line corresponding to the decimal value of `a[1:0]` goes high (`1`). Because this is a combinational circuit, output transitions follow input or enable changes immediately.
+This project implements a combinational 2-to-4 decoder with an active-high enable input.
 
-### Truth Table
+- When `En = 0`, all four outputs are low, regardless of `I`.
+- When `En = 1`, exactly one output bit is high.
+- The 2-bit input `I` selects which output bit is asserted.
 
-| Enable (`en`) | Input (`a[1:0]`) | Output (`y[3:0]`) | Active Output |
-| :---: | :---: | :---: | :---: |
-| `1'b0` | `2'bxx` | `4'b0000` | None (Disabled) |
-| `1'b1` | `2'b00` | `4'b0001` | `y[0]` |
-| `1'b1` | `2'b01` | `4'b0010` | `y[1]` |
-| `1'b1` | `2'b10` | `4'b0100` | `y[2]` |
-| `1'b1` | `2'b11` | `4'b1000` | `y[3]` |
+## RTL Interface
 
----
+| Signal | Direction | Width | Description |
+|---|---|---:|---|
+| `I` | Input | 2 bits | Binary input to decode |
+| `En` | Input | 1 bit | Active-high enable |
+| `Y` | Output | 4 bits | One-hot decoded output |
 
-## Files in this Directory
+## Truth Table
+
+| En | I | Y |
+|:---:|:---:|:---:|
+| 0 | XX | 0000 |
+| 1 | 00 | 0001 |
+| 1 | 01 | 0010 |
+| 1 | 10 | 0100 |
+| 1 | 11 | 1000 |
+
+## RTL Implementation
+
+The output is generated using a conditional operator and a left shift:
+
+```verilog
+assign Y = En ? (4'b0001 << I) : 4'b0000;
+```
+
+The expression shifts a one-hot value by the amount specified by `I`. The enable forces the output to zero when the decoder is disabled.
+
+## Testbench and Verification
+
+The testbench checks all 8 defined input combinations:
+
+- 4 input combinations with `En = 0`, expecting `Y = 4'b0000`.
+- 4 input combinations with `En = 1`, expecting the corresponding one-hot output.
+
+The expected output is calculated in the testbench, compared using case inequality/equality semantics (`===`), and failures are counted. A final PASS/FAIL summary is printed.
+
+## Files
 
 | File | Description |
-| :--- | :--- |
-| `decoder_2to4_with_en.v` | RTL design module for the 2-to-4 decoder with active-high enable. |
-| `tb_decoder_2to4_with_en.v` | Testbench verifying enable gating (`en = 0` and `en = 1`) across all input combinations (`2'b00` to `2'b11`). |
-| `images/` | Directory storing simulation waveform and console output screenshots. |
+|---|---|
+| `decoder_2to4_with_en.v` | Synthesizable Verilog-2001 RTL |
+| `tb_decoder_2to4_with_en.v` | Self-checking testbench |
+| `images/` | Simulation console and GTKWave screenshots |
 
----
+## Run Simulation
 
-## Simulation Results
-
-### 1. Console Monitor Output 
-![GTKWave Simulation Waveform](./images/Screenshot%202026-12-14%20202106.png)
-
-### 2. GTKWave Waveform
-![Simulation Console Output](./images/Screenshot%202026-12-14%20202303.png)
-
----
-
-## How to Run Simulation (Icarus Verilog & GTKWave)
+Run these commands from this project directory:
 
 ```bash
-# Compile the design and testbench
-iverilog -o sim.out decoder_2to4_with_en.v tb_decoder_2to4_with_en.v
-
-# Run the simulation
+iverilog -g2001 -Wall -o sim.out decoder_2to4_with_en.v tb_decoder_2to4_with_en.v
 vvp sim.out
-
-# Open the waveform in GTKWave
 gtkwave decoder_2to4_with_en.vcd
+```
+
+## Verification Status
+
+The testbench is designed to check all 8 combinations of `En` and `I`. The project remains **In progress** until the corrected testbench is rerun and its result is reviewed.
