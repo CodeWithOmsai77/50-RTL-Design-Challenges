@@ -26,12 +26,12 @@ A **Demultiplexer** performs the reverse operation of a multiplexer—taking one
 
 ---
 
-## Simulation Results
+## Simulation Results 
 
-### 1. GTKWave Waveform
+### 1. Console Monitor Output
 ![GTKWave Simulation Waveform](./images/Screenshot%202026-12-14%20133633.png)
 
-### 2. Console Monitor Output
+### 2. GTKWave Waveform
 ![Simulation Console Output](./images/Screenshot%202026-12-14%20133722.png)
 
 ---
