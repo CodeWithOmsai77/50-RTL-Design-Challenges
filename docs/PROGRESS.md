@@ -10,7 +10,7 @@ Update a project only after its RTL and testbench have been run and the results 
 | 02 | 8-Bit Even Parity Generator and Checker | Verified |
 | 03 | 4-Variable Boolean Function Minimization | Verified |
 | 04 | 1-to-4 Demultiplexer | Verified |
-| 05 | To be completed | Not started |
+| 05 | Parameterized 4-to-1 Multiplexer | In progress |
 | 06 | To be completed | Not started |
 | 07 | To be completed | Not started |
 | 08 | To be completed | Not started |
@@ -70,4 +70,7 @@ Update a project only after its RTL and testbench have been run and the results 
 ## Verification Notes
 
 - **Project 01 — 2:1 Multiplexer:** Implementation is present. Keep the status as in progress until the self-checking verification and final review are complete.
-- **Project 02 — Parity Generator and Checker:** Testbench covers all 256 generator input values, all 512 checker input values, and 50 random data trials with valid-word, single-bit-flip, and two-bit-flip checks. Even parity detects odd numbers of flipped bits; two-bit errors can pass undetected, which is a limitation of single-bit parity.\n- **Project 03 — 4-Variable Boolean Function Minimization:** Testbench checks all 16 input combinations, skips don't-care minterms 1, 3, and 9, and verifies the remaining 13 specified minterms.\n- **Project 04 — 1-to-4 Demultiplexer:** Self-checking testbench applies both values of the data input and all four select combinations (8 cases), calculates the expected output, compares using `!==`, and reports a final error count.
+- **Project 02 — Parity Generator and Checker:** Testbench covers all 256 generator input values, all 512 checker input values, and 50 random data trials with valid-word, single-bit-flip, and two-bit-flip checks. Even parity detects odd numbers of flipped bits; two-bit errors can pass undetected, which is a limitation of single-bit parity.
+- **Project 03 — 4-Variable Boolean Function Minimization:** Testbench checks all 16 input combinations, skips don't-care minterms 1, 3, and 9, and verifies the remaining 13 specified minterms.
+- **Project 04 — 1-to-4 Demultiplexer:** Self-checking testbench applies both values of the data input and all four select combinations (8 cases), calculates the expected output, compares using `!==`, and reports a final error count.
+- **Project 05 — Parameterized 4-to-1 Multiplexer:** Parameterized RTL and a self-checking testbench are present. The current testbench uses the default `WIDTH = 8` and checks all four select combinations with distinct input patterns. Keep the project in progress until the simulation is rerun and additional parameter widths are tested.
