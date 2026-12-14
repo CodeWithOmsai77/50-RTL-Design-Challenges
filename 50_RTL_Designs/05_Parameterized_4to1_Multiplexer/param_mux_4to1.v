@@ -10,12 +10,13 @@ module param_mux_4to1 #(
 );
 
 always @(*) begin
-    case(Sel)
-    2'b00 : Y = in0;
-    2'b01 : Y = in1;
-    2'b10 : Y = in2;
-    2'b11 : Y = in3;
-    default Y = {WIDTH{1'b0}};
+    case (Sel)
+        2'b00: Y = in0;
+        2'b01: Y = in1;
+        2'b10: Y = in2;
+        2'b11: Y = in3;
+        default: Y = {WIDTH{1'b0}};
     endcase
 end
+
 endmodule
