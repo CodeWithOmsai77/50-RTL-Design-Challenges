@@ -30,10 +30,10 @@ A **2-to-4 Decoder** converts a 2-bit binary code into 4 mutually exclusive outp
 
 ## Simulation Results
 
-### 1. GTKWave Waveform
+### 1. Console Monitor Output 
 ![GTKWave Simulation Waveform](./images/Screenshot%202026-12-14%20202106.png)
 
-### 2. Console Monitor Output
+### 2. GTKWave Waveform
 ![Simulation Console Output](./images/Screenshot%202026-12-14%20202303.png)
 
 ---
