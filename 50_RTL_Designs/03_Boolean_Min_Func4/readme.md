@@ -7,7 +7,7 @@ A Verilog RTL implementation of a minimized **4-Variable Combinational Boolean F
 In digital logic design, **Karnaugh Map (K-Map) minimization** reduces complex sum-of-products (SOP) expressions into minimal gate-level logic by grouping minterms alongside don't-care (`X`) conditions.
 
 ### Boolean Specification & Simplification
-* **Input Vector (`in[3:0]`):** Mapped as `{A, B, C, D}`, where `B = in[2]` and `D = in[0]`.
+* **Input Vector (`in[3:0]`):** Mapped as `{A, B, C, D}`, where `A = in[3]` and `B = in[2]` and `c = in[1]` and `D = in[0]` .
 * **Minterms ($\sum m$):** `0, 2, 5, 7, 8, 10, 13, 15`
 * **Don't-Care Terms ($\sum d$):** `1, 3, 9`
 * **Minimized Logic Equation:**
