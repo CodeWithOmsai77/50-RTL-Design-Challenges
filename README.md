@@ -80,27 +80,13 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 
 ## Repository Structure
 
-Current tracked layout:
-
 ```text
 50-RTL-Design-Challenges/
 ├── 50_RTL_Designs/
 │   ├── 01_2to1_mux/
-│   │   ├── images/
-│   │   ├── mux_2to1.v
-│   │   ├── tb_mux_2to1.v
-│   │   └── readme.md
 │   ├── 02_Parity_Gen_Chk/
-│   │   ├── images/
-│   │   ├── parity_gen.v
-│   │   ├── parity_chk.v
-│   │   ├── tb_parity_gen_chk.v
-│   │   └── readme.md
-│   └── 03_Boolean_Min_Func4/
-│       ├── images/
-│       ├── Boolean_Min_Func.v
-│       ├── tb_Boolean_Min_Func.v
-│       └── readme.md
+│   ├── 03_Boolean_Min_Func4/
+│   └── 04_1to4_Demultiplexer/
 ├── challenges/
 │   └── README.md
 ├── docs/
@@ -116,7 +102,7 @@ Current tracked layout:
 └── README.md
 ```
 
-As more challenges are implemented, add each project under `50_RTL_Designs/` with its RTL, testbench, project README, and selected verification evidence.
+Each project folder contains its RTL, testbench, README, and relevant simulation evidence.
 
 ## Verification Criteria
 
