@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module tb_demux_1to4;
 
 reg I;
@@ -57,7 +59,7 @@ initial begin
     end
 
     if (errors == 0) begin
-        $display("All 8 Casses Passed");
+        $display("All 8 Cases Passed");
     end
     else begin
         $display ("Fail: %0d cases are failed", errors);
