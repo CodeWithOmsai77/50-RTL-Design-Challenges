@@ -26,16 +26,16 @@ Parity checking is a lightweight error-detection mechanism that ensures the tota
 
 ## Simulation Results
 
-### 1. Screenshot 1
+### 1. Result
 ![Simulation Screenshot 1](./images/Screenshot%202026-12-13%20214521.png)
 
-### 2. Screenshot 2
+### 2. Generator waveform
 ![Simulation Screenshot 2](./images/Screenshot%202026-12-13%20215312.png)
 
-### 3. Screenshot 3
+### 3. Parity Checker
 ![Simulation Screenshot 3](./images/Screenshot%202026-12-13%20215439.png)
 
-### 4. Screenshot 4
+### 4. 50 Random bits
 ![Simulation Screenshot 4](./images/Screenshot%202026-12-13%20215653.png)
 
 ## How to Run Simulation (Icarus Verilog & GTKWave)
