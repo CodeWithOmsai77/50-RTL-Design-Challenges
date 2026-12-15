@@ -36,3 +36,11 @@ The `invalid` flag detects zero-hot and multi-hot inputs using bitwise reduction
 
 ```verilog
 assign invalid = (~|d) | (|(d & (d - 1'b1)));
+
+## Simulation Results
+
+### Console Output & Waveform
+
+![Simulation Screenshot 1](images/Screenshot%202026-12-15%20111730.png)
+
+![Simulation Screenshot 2](images/Screenshot%202026-12-15%20111902.png)
