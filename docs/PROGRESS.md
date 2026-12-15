@@ -12,7 +12,7 @@ Update a project only after its RTL and testbench have been run and the results 
 | 04 | 1-to-4 Demultiplexer | Verified |
 | 05 | Parameterized 4-to-1 Multiplexer | In progress |
 | 06 | 2-to-4 Decoder with Active-High Enable | In progress |
-| 07 | To be completed | Not started |
+| 07 | 8-to-3 Encoder with Invalid-Input Flag | In progress |
 | 08 | To be completed | Not started |
 | 09 | To be completed | Not started |
 | 10 | To be completed | Not started |
@@ -75,3 +75,5 @@ Update a project only after its RTL and testbench have been run and the results 
 - **Project 04 — 1-to-4 Demultiplexer:** Self-checking testbench applies both values of the data input and all four select combinations (8 cases), calculates the expected output, compares using case equality semantics, and reports a final error count.
 - **Project 05 — Parameterized 4-to-1 Multiplexer:** Parameterized RTL and a self-checking testbench are present. The current testbench uses the default `WIDTH = 8` and checks all four select combinations with distinct input patterns. Keep the project in progress until the simulation is rerun and additional parameter widths are tested.
 - **Project 06 — 2-to-4 Decoder with Active-High Enable:** RTL implements the one-hot decode using a left shift and forces all outputs low when disabled. The testbench checks all four input values with `En = 0` and all four with `En = 1` (8 combinations), compares using `===`, and counts failures. Keep the project in progress until the corrected testbench is rerun and its final PASS/FAIL summary is reviewed.
+
+- **Project 07 — 8-to-3 Encoder with Invalid-Input Flag:** RTL, self-checking testbench, project README, and two simulation screenshots are present in the repository. The testbench enumerates all 256 binary inputs, derives expected index and validity using an independent set-bit count, and tracks 8 valid and 248 invalid patterns. The current RTL uses module `encoder_8to3_with_invalid_flag` and output `Y` instead of workbook-required `enc8to3` and `y`; its gated procedural loop also has a priority-style internal structure, even though multi-hot outputs are correctly invalidated. Keep status **In progress** until naming and non-priority implementation are aligned with the workbook and the final simulation is rerun/reviewed. Screenshots are present but their displayed results have not been independently confirmed here.
