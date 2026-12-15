@@ -44,3 +44,28 @@ assign invalid = (~|d) | (|(d & (d - 1'b1)));
 ![Simulation Screenshot 1](images/Screenshot%202026-12-15%20111730.png)
 
 ![Simulation Screenshot 2](images/Screenshot%202026-12-15%20111902.png)
+
+## Exhaustive Verification
+
+The self-checking testbench enumerates all 256 possible values of `d`. It independently counts set bits to determine the expected binary index and validity flag, compares both outputs using case-inequality (`!==`), and reports error and valid/invalid counts.
+
+| Test category | Number of binary patterns | Expected result |
+|---|---:|---|
+| Exactly one set bit | 8 | `invalid=0`, `Y` equals active-bit index |
+| Zero bits set | 1 | `invalid=1`, `Y=000` |
+| Two or more bits set | 247 | `invalid=1`, `Y=000` |
+| **Total** | **256** | All checked |
+
+### Run
+
+```bash
+iverilog -g2001 -Wall -o sim.out encoder_8to3_with_invalid_flag.v tb_encoder_8to3_with_invalid_flag.v
+vvp sim.out
+gtkwave encoder_8to3.vcd
+```
+
+## Workbook Compliance / Status
+
+**In progress — functional implementation and exhaustive testbench present.** This repository currently uses module `encoder_8to3_with_invalid_flag` and port `Y` rather than workbook-mandated `enc8to3` and `y`. The RTL also uses a loop with priority-style assignments behind an `!invalid` gate; while it suppresses multi-hot outputs, the workbook explicitly asks for a non-priority structure. Replace the encoding loop with the three Boolean index equations and gate the output to zero for invalid inputs before claiming strict workbook compliance. The two screenshots are retained as supplied simulation evidence, but their exact output has not been independently reviewed here.
+
+The 256-pattern testbench is independent of the RTL invalid-detection expression. To finalize verification, re-run the compiled project and inspect the summary and VCD waveform. A deliberate mutation of the DUT should also cause the testbench to report a failure.
