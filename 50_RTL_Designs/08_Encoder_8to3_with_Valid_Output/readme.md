@@ -4,7 +4,7 @@ A Verilog implementation of an **8-to-3 Priority Encoder** with a **valid output
 
 ## Overview
 
-In a **Priority Encoder**, if multiple input lines are asserted HIGH (`1`) simultaneously, the encoder outputs the binary index of the input with the **highest priority** (typically MSB `in[7]` down to LSB `in[0]`). 
+In a **Priority Encoder**, if multiple input lines are asserted HIGH (`1`) simultaneously, the encoder outputs the binary index of the input with the **highest priority** (typically MSB `in[7]` down to LSB `in[0]`).
 
 Because an output of `3'b000` can mean either that `in[0]` is active or that no inputs are active at all, the **`valid`** flag resolves this ambiguity:
 * **`valid = 1`:** At least one input bit is HIGH (the 3-bit output is valid).
@@ -35,11 +35,11 @@ Because an output of `3'b000` can mean either that `in[0]` is active or that no 
 
 ---
 
-### 1. GTKWave Waveform
-![GTKWave Simulation Waveform](./images/waveform.png)
+### 1. Console Monitor Output
+![GTKWave Simulation Waveform](./images/Screenshot%202026-12-17%20210056.png)
 
-### 2. Console Monitor Output
-![Simulation Console Output](./images/console_output.png)
+### 2. GTKWave Waveform
+![Simulation Console Output](./images/Screenshot%202026-12-17%20211025.png)
 
 ## How to Run Simulation (Icarus Verilog & GTKWave)
 ---
