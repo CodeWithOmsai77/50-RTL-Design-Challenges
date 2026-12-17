@@ -4,15 +4,15 @@ A Verilog implementation of an **8-to-3 Priority Encoder** with a **valid output
 
 ## Overview
 
-In a **Priority Encoder**, if multiple input lines are asserted HIGH (`1`) simultaneously, the encoder outputs the binary index of the input with the **highest priority** (typically MSB `in[7]` down to LSB `in[0]`).
+In a **Priority Encoder**, if multiple input lines are asserted HIGH (`1`) simultaneously, the encoder outputs the binary index of the input with the **highest priority** (MSB `d[7]` down to LSB `d[0]`).
 
-Because an output of `3'b000` can mean either that `in[0]` is active or that no inputs are active at all, the **`valid`** flag resolves this ambiguity:
+Because an output of `3'b000` can mean either that `d[0]` is active or that no inputs are active at all, the **`valid`** flag resolves this ambiguity:
 * **`valid = 1`:** At least one input bit is HIGH (the 3-bit output is valid).
 * **`valid = 0`:** All input bits are LOW (`8'b0000_0000`).
 
 ### Priority Truth Table (MSB Highest Priority)
 
-| Input `in[7:0]` | Output `out[2:0]` | `valid` |
+| Input `d[7:0]` | Output `Y[2:0]` | `valid` |
 | :--- | :---: | :---: |
 | `1xxxxxxx` | `3'b111` (7) | `1` |
 | `01xxxxxx` | `3'b110` (6) | `1` |
@@ -31,24 +31,29 @@ Because an output of `3'b000` can mean either that `in[0]` is active or that no 
 | File | Description |
 | :--- | :--- |
 | `pri_enc.v` | RTL design module for the 8-to-3 priority encoder with valid output. |
-| `tb_pri_enc.v` | Testbench verifying single-bit, multi-bit priority, and all-zero input cases. |
+| `tb_pri_enc.v` | Exhaustive self-checking testbench for all 256 binary input combinations, including multi-hot and all-zero cases. |
 
 ---
 
 ### 1. Console Monitor Output
-![GTKWave Simulation Waveform](./images/Screenshot%202026-12-17%20210056.png)
+![Simulation console output](./images/Screenshot%202026-12-17%20210056.png)
 
 ### 2. GTKWave Waveform
-![Simulation Console Output](./images/Screenshot%202026-12-17%20211025.png)
+![GTKWave simulation waveform](./images/Screenshot%202026-12-17%20211025.png)
 
 ## How to Run Simulation (Icarus Verilog & GTKWave)
 ---
 ```bash
 # Compile the design and testbench
-iverilog -o sim.out pri_enc.v tb_pri_enc.v
+iverilog -g2012 -Wall -o sim.out pri_enc.v tb_pri_enc.v
 
 # Run the simulation
 vvp sim.out
 
 # Open the waveform in GTKWave
-gtkwave pri_enc.vcd
+gtkwave encoder_8to3.vcd
+```
+
+## Verification Scope
+
+The testbench enumerates all **256 possible 8-bit inputs**, independently calculates the index of the highest asserted bit, and checks the `valid` flag. Expected counts: **255 valid** inputs and **1 invalid** (all-zero) input. The testbench reports its error count and PASS/FAIL summary. This is exhaustive for **two-state binary input patterns**; X/Z behavior is not covered. Successful compilation or screenshots alone are not substitutes for running and reviewing the testbench.
