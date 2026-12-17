@@ -13,7 +13,7 @@ Update a project only after its RTL and testbench have been run and the results 
 | 05 | Parameterized 4-to-1 Multiplexer | In progress |
 | 06 | 2-to-4 Decoder with Active-High Enable | In progress |
 | 07 | 8-to-3 Encoder with Invalid-Input Flag | In progress |
-| 08 | To be completed | Not started |
+| 08 | 8-to-3 Priority Encoder with Valid Output | Tested — review pending |
 | 09 | To be completed | Not started |
 | 10 | To be completed | Not started |
 | 11 | To be completed | Not started |
@@ -77,3 +77,5 @@ Update a project only after its RTL and testbench have been run and the results 
 - **Project 06 — 2-to-4 Decoder with Active-High Enable:** RTL implements the one-hot decode using a left shift and forces all outputs low when disabled. The testbench checks all four input values with `En = 0` and all four with `En = 1` (8 combinations), compares using `===`, and counts failures. Keep the project in progress until the corrected testbench is rerun and its final PASS/FAIL summary is reviewed.
 
 - **Project 07 — 8-to-3 Encoder with Invalid-Input Flag:** RTL, self-checking testbench, project README, and two simulation screenshots are present in the repository. The testbench enumerates all 256 binary inputs, derives expected index and validity using an independent set-bit count, and tracks 8 valid and 248 invalid patterns. The current RTL uses module `encoder_8to3_with_invalid_flag` and output `Y` instead of workbook-required `enc8to3` and `y`; its gated procedural loop also has a priority-style internal structure, even though multi-hot outputs are correctly invalidated. Keep status **In progress** until naming and non-priority implementation are aligned with the workbook and the final simulation is rerun/reviewed. Screenshots are present but their displayed results have not been independently confirmed here.
+
+- **Project 08 — 8-to-3 Priority Encoder with Valid Output:** RTL (`pri_enc.v`), exhaustive self-checking testbench (`tb_pri_enc.v`), project README, and two simulation screenshots are committed. The reference model scans bits from LSB to MSB, selecting the highest asserted bit; zero input sets `valid = 0` and `Y = 0`. The testbench enumerates all 256 input patterns (255 valid, 1 invalid) and compares `Y` and `valid` using case inequality. The user reports a successful 256-case simulation; the simulation has not been independently rerun here. The implementation retains an unused `integer i` declaration. **Tested — review pending** until results and any workbook-specific naming requirements are fully confirmed.
