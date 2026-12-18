@@ -43,10 +43,10 @@ A **4-bit Ripple Carry Adder** adds two 4-bit binary numbers (`a[3:0]`, `b[3:0]`
 ---
 
 ### 1. Console Monitor Output
-![Simulation console output](./images/<console_screenshot_name>.png)
+![Simulation console output](./images/Screenshot%202026-12-18%20123705.png)
 
 ### 2. GTKWave Waveform
-![GTKWave simulation waveform](./images/<gtkwave_screenshot_name>.png)
+![GTKWave simulation waveform](./images/Screenshot%202026-12-18%20124355.png)
 
 ## How to Run Simulation (Icarus Verilog & GTKWave)
 ---
