@@ -47,6 +47,7 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 | 08 | 8-to-3 Priority Encoder with Valid Output | Encodes the highest asserted bit and flags any nonzero input as valid | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output) |
 | 09 | Half Adder | Adds two 1-bit inputs and produces sum and carry-out | [Open](./50_RTL_Designs/09_Half_Adder) |
 | 10 | Full Adder Using Two Half Adders | Builds a 1-bit full adder from two half adders and OR-combined carries | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder) |
+| 11 | 4-Bit Ripple-Carry Adder (Structural) | Cascades four 1-bit full adders with explicit carry connections | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
 
 Project status is based on the implementation and verification evidence available in the repository. A project is not marked complete merely because its RTL compiles or a waveform is generated.
 
@@ -98,7 +99,8 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── 07_Encoder_8to3_with_Invalid_Input_Flag/
 │   ├── 08_Encoder_8to3_with_Valid_Output/
 │   ├── 09_Half_Adder/
-│   └── 10_Full_Adder_From_Two_Half_Adder/
+│   ├── 10_Full_Adder_From_Two_Half_Adder/
+│   └── 11_4Bit_Ripple_Carry_Adder/
 ├── challenges/
 │   └── README.md
 ├── docs/
