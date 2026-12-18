@@ -14,7 +14,7 @@ Update a project only after its RTL and testbench have been run and the results 
 | 06 | 2-to-4 Decoder with Active-High Enable | In progress |
 | 07 | 8-to-3 Encoder with Invalid-Input Flag | In progress |
 | 08 | 8-to-3 Priority Encoder with Valid Output | Tested — review pending |
-| 09 | To be completed | Not started |
+| 09 | Half Adder | Tested — review pending |
 | 10 | To be completed | Not started |
 | 11 | To be completed | Not started |
 | 12 | To be completed | Not started |
@@ -79,3 +79,5 @@ Update a project only after its RTL and testbench have been run and the results 
 - **Project 07 — 8-to-3 Encoder with Invalid-Input Flag:** RTL, self-checking testbench, project README, and two simulation screenshots are present in the repository. The testbench enumerates all 256 binary inputs, derives expected index and validity using an independent set-bit count, and tracks 8 valid and 248 invalid patterns. The current RTL uses module `encoder_8to3_with_invalid_flag` and output `Y` instead of workbook-required `enc8to3` and `y`; its gated procedural loop also has a priority-style internal structure, even though multi-hot outputs are correctly invalidated. Keep status **In progress** until naming and non-priority implementation are aligned with the workbook and the final simulation is rerun/reviewed. Screenshots are present but their displayed results have not been independently confirmed here.
 
 - **Project 08 — 8-to-3 Priority Encoder with Valid Output:** RTL (`pri_enc.v`), exhaustive self-checking testbench (`tb_pri_enc.v`), project README, and two simulation screenshots are committed. The reference model scans bits from LSB to MSB, selecting the highest asserted bit; zero input sets `valid = 0` and `Y = 0`. The testbench enumerates all 256 input patterns (255 valid, 1 invalid) and compares `Y` and `valid` using case inequality. The user reports a successful 256-case simulation; the simulation has not been independently rerun here. The implementation retains an unused `integer i` declaration. **Tested — review pending** until results and any workbook-specific naming requirements are fully confirmed.
+
+- **Project 09 — Half Adder:** `half_adder.v`, `tb_half_adder.v`, README, and two simulation screenshots are committed. The RTL adds two single-bit inputs and assigns the two-bit result to `{cout, sum}`. The testbench applies all four binary input combinations, calculates expected `sum = a ^ b` and `cout = a & b`, compares outputs using case inequality (`!==`), counts mismatches, and prints a summary after the loop. The earlier testbench stopped after the first vector, but the committed version places `$finish` after the full loop. **Tested — review pending** because the latest four-vector simulation result has not been independently rerun or inspected here. The README references `cout` as `carry`, which should be aligned for clarity.
