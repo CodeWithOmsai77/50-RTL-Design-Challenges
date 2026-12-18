@@ -35,19 +35,18 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 
 ### Beginner — Projects 01–20
 
-| No. | Project | Opening Link |
-|---:|---|---|
-| 01 | 2:1 Multiplexer | [Open](./50_RTL_Designs/01_2to1_mux) |
-| 02 | 8-Bit Even Parity Generator and Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) |
-| 03 | 4-Variable Boolean Function Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) |
-| 04 | 1-to-4 Demultiplexer | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) |
-| 05 | Parameterized 4-to-1 Multiplexer | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) |
-| 06 | 2-to-4 Decoder with Active-High Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable) |
-| 07 | 8-to-3 Encoder with Invalid-Input Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag) |
-| 08 | 8-to-3 Priority Encoder with Valid Output | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output) |
-| 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder) |
-| 10 | Full Adder Using Two Half Adders | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder) |
-| 11 | 4-Bit Ripple-Carry Adder (Structural) | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
+| No. | Project | Link | No. | Project | Link |
+|---:|---|:---:|---:|---|:---:|
+| 01 | 2:1 MUX | [Open](./50_RTL_Designs/01_2to1_mux) | 11 | 4-Bit Ripple-Carry Adder | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
+| 02 | 8-Bit Parity Gen/Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) | — | — | — |
+| 03 | Boolean Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) | — | — | — |
+| 04 | 1:4 DEMUX | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) | — | — | — |
+| 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) | — | — | — |
+| 06 | 2:4 Decoder with Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable) | — | — | — |
+| 07 | 8:3 Encoder with Invalid Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag) | — | — | — |
+| 08 | 8:3 Priority Encoder | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output) | — | — | — |
+| 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder) | — | — | — |
+| 10 | Full Adder (Two HAs) | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder) | — | — | — |
 
 Detailed descriptions, specifications, RTL, testbenches, and waveforms are kept in each project's linked README. Project verification status is tracked separately in [docs/PROGRESS.md](./docs/PROGRESS.md); compilation alone does not establish functional correctness.
 
