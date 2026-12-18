@@ -40,10 +40,10 @@ A **Full Adder** adds three 1-bit binary numbers: two operand bits (`a`, `b`) an
 ---
 
 ### 1. Console Monitor Output
-![Simulation console output](./images/console_output.png)
+![Simulation console output](./images/Screenshot%202026-12-18%20115727.png)
 
 ### 2. GTKWave Waveform
-![GTKWave simulation waveform](./images/gtkwave_waveform.png)
+![GTKWave simulation waveform](./images/Screenshot%202026-12-18%20115859.png)
 
 ## How to Run Simulation (Icarus Verilog & GTKWave)
 ---
