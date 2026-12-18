@@ -14,7 +14,7 @@ A structured, hands-on journey through **50 RTL design challenges**, progressing
 
 The repository documents the process of translating hardware specifications into synthesizable Verilog-2001, developing independent testbenches, running simulations, inspecting waveforms, debugging failures, and recording verification evidence.
 
-RTL designs use Verilog-2001. Testbenches may use SystemVerilog features where useful; each project documents its language and simulation requirements.
+Designs are primarily written in Verilog HDL. Compilation uses Icarus Verilog with `-g2012` where shown in project instructions. Testbenches may use SystemVerilog features; the applicable language and verification scope are documented per project.
 
 **[Open the GitHub repository](https://github.com/CodeWithOmsai77/50-RTL-Design-Challenges)**
 
