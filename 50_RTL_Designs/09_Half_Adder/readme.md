@@ -6,11 +6,11 @@ A Verilog implementation of a **1-bit Half Adder** that computes the arithmetic 
 
 A **Half Adder** is a fundamental combinational logic circuit used to add two single-bit binary numbers (`a` and `b`). It produces two outputs:
 * **`sum`:** The least significant bit of the addition (`a ^ b`).
-* **`carry`:** The carry-out bit generated when both inputs are HIGH (`a & b`).
+* **`cout`:** The carry-out bit generated when both inputs are HIGH (`a & b`).
 
 ### Truth Table
 
-| Input `a` | Input `b` | Output `sum` | Output `carry` |
+| Input `a` | Input `b` | Output `sum` | Output `cout` |
 | :---: | :---: | :---: | :---: |
 | `0` | `0` | `0` | `0` |
 | `0` | `1` | `1` | `0` |
@@ -20,7 +20,7 @@ A **Half Adder** is a fundamental combinational logic circuit used to add two si
 ### Boolean Equations
 
 * **`sum = a ^ b`** (XOR)
-* **`carry = a & b`** (AND)
+* **`cout = a & b`** (AND)
 
 ---
 
@@ -50,3 +50,8 @@ vvp sim.out
 
 # Open the waveform in GTKWave
 gtkwave half_adder.vcd
+```
+
+## Verification Scope
+
+The self-checking testbench applies all four two-state binary input combinations (`00`, `01`, `10`, `11`), computes expected XOR sum and AND carry independently from the DUT implementation, compares using `!==`, and prints a final PASS/FAIL summary. Simulation screenshots are provided, but the latest results have not been independently reproduced here. Four-input-vector exhaustiveness does not imply coverage of X/Z values.
