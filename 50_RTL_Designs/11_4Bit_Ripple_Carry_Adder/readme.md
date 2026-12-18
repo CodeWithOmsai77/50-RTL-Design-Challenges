@@ -5,10 +5,10 @@ A Verilog implementation of a **4-bit Ripple Carry Adder (RCA)** built structura
 ## Overview
 
 A **4-bit Ripple Carry Adder** adds two 4-bit binary numbers (`a[3:0]`, `b[3:0]`) and an initial carry-in bit (`cin`) by cascading four 1-bit Full Adders in series:
-1. The first Full Adder (`FA0`) adds the LSBs (`a[0]`, `b[0]`) and `cin`, producing `sum[0]` and intermediate carry `c1`.
-2. The second Full Adder (`FA1`) adds `a[1]`, `b[1]`, and `c1`, producing `sum[1]` and intermediate carry `c2`.
-3. The third Full Adder (`FA2`) adds `a[2]`, `b[2]`, and `c2`, producing `sum[2]` and intermediate carry `c3`.
-4. The fourth Full Adder (`FA3`) adds the MSBs (`a[3]`, `b[3]`) and `c3`, producing `sum[3]` and the final **`cout`**.
+1. The first Full Adder (`F0`) adds the LSBs (`a[0]`, `b[0]`) and `cin`, producing `sum[0]` and intermediate carry `c1`.
+2. The second Full Adder (`F1`) adds `a[1]`, `b[1]`, and `c1`, producing `sum[1]` and intermediate carry `c2`.
+3. The third Full Adder (`F2`) adds `a[2]`, `b[2]`, and `c2`, producing `sum[2]` and intermediate carry `c3`.
+4. The fourth Full Adder (`F3`) adds the MSBs (`a[3]`, `b[3]`) and `c3`, producing `sum[3]` and the final **`cout`**.
 
 ### Single-Bit Full Adder Truth Table (Reference)
 
@@ -58,4 +58,11 @@ iverilog -g2012 -Wall -o sim.out full_adder.v RAC.v tb_RAC_using_FA.v
 vvp sim.out
 
 # Open the waveform in GTKWave
-gtkwave <dumpfile_name>.vcd
+gtkwave RAC_using_FA.vcd
+```
+
+## Verification Scope and Known Limitations
+
+The self-checking testbench iterates all 512 two-state binary combinations of `a[3:0]`, `b[3:0]`, and `cin`. It calculates a five-bit expected result with zero-extended unsigned addition, compares against `{cout, sum}` using `===`, and reports the total passes and failures. The user-reported simulation result is **512 passed, 0 failed**; it has not been independently rerun here.
+
+The top-level module is named `RAC` in the uploaded RTL, whereas Project 11 of the workbook requires `rca4`. The file `tb_RAC_using_FA.v` contains testbench module `tb_FA_using_HA`, a working but misleading name. The full-adder leaf module in this project uses arithmetic addition; the **four-stage top-level connectivity** is structural. These naming distinctions are documented rather than silently altering source code.
