@@ -35,21 +35,21 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 
 ### Beginner — Projects 01–20
 
-| No. | Project | Description | Opening Link |
-|---:|---|---|---|
-| 01 | 2:1 Multiplexer | Selects one of two 1-bit inputs using a select signal | [Open](./50_RTL_Designs/01_2to1_mux) |
-| 02 | 8-Bit Even Parity Generator and Checker | Generates even parity and detects odd-parity received words | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) |
-| 03 | 4-Variable Boolean Function Minimization | Minimizes a Boolean function using K-map don't-care conditions | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) |
-| 04 | 1-to-4 Demultiplexer | Routes one data input to one of four outputs using a 2-bit select input | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) |
-| 05 | Parameterized 4-to-1 Multiplexer | Selects one of four configurable-width data inputs | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) |
-| 06 | 2-to-4 Decoder with Active-High Enable | Decodes a 2-bit input into one of four active-high outputs when enabled | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable) |
-| 07 | 8-to-3 Encoder with Invalid-Input Flag | Encodes one-hot inputs and flags zero-hot or multi-hot inputs | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag) |
-| 08 | 8-to-3 Priority Encoder with Valid Output | Encodes the highest asserted bit and flags any nonzero input as valid | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output) |
-| 09 | Half Adder | Adds two 1-bit inputs and produces sum and carry-out | [Open](./50_RTL_Designs/09_Half_Adder) |
-| 10 | Full Adder Using Two Half Adders | Builds a 1-bit full adder from two half adders and OR-combined carries | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder) |
-| 11 | 4-Bit Ripple-Carry Adder (Structural) | Cascades four 1-bit full adders with explicit carry connections | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
+| No. | Project | Opening Link |
+|---:|---|---|
+| 01 | 2:1 Multiplexer | [Open](./50_RTL_Designs/01_2to1_mux) |
+| 02 | 8-Bit Even Parity Generator and Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) |
+| 03 | 4-Variable Boolean Function Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) |
+| 04 | 1-to-4 Demultiplexer | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) |
+| 05 | Parameterized 4-to-1 Multiplexer | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) |
+| 06 | 2-to-4 Decoder with Active-High Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable) |
+| 07 | 8-to-3 Encoder with Invalid-Input Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag) |
+| 08 | 8-to-3 Priority Encoder with Valid Output | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output) |
+| 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder) |
+| 10 | Full Adder Using Two Half Adders | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder) |
+| 11 | 4-Bit Ripple-Carry Adder (Structural) | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
 
-Project status is based on the implementation and verification evidence available in the repository. A project is not marked complete merely because its RTL compiles or a waveform is generated.
+Detailed descriptions, specifications, RTL, testbenches, and waveforms are kept in each project's linked README. Project verification status is tracked separately in [docs/PROGRESS.md](./docs/PROGRESS.md); compilation alone does not establish functional correctness.
 
 ---
 
