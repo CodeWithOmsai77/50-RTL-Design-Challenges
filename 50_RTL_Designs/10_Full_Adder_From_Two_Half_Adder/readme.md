@@ -5,9 +5,9 @@ A Verilog implementation of a **1-bit Full Adder** built structurally using **tw
 ## Overview
 
 A **Full Adder** adds three 1-bit binary numbers: two operand bits (`a`, `b`) and a carry-in bit (`cin`). By instantiating two Half Adders:
-1. The first Half Adder adds `a` and `b`, producing an intermediate sum (`s1`) and carry (`c1`).
-2. The second Half Adder adds `s1` and `cin`, producing the final **`sum`** and an intermediate carry (`c2`).
-3. An OR gate combines `c1` and `c2` to produce the final **`cout`**.
+1. The first Half Adder adds `a` and `b`, producing an intermediate sum (`sum1`) and carry (`carry1`).
+2. The second Half Adder adds `sum1` and `cin`, producing the final **`sum`** and an intermediate carry (`carry2`).
+3. An OR gate combines `carry1` and `carry2` to produce the final **`cout`**.
 
 ### Truth Table
 
@@ -55,4 +55,9 @@ iverilog -g2012 -Wall -o sim.out half_adder.v full_adder.v tb_FA_using_HA.v
 vvp sim.out
 
 # Open the waveform in GTKWave
-gtkwave full_adder.vcd
+gtkwave FA_using_HA.vcd
+```
+
+## Verification Scope
+
+The testbench exercises all eight two-state input combinations, derives independent reference outputs (`a ^ b ^ cin` for `sum`, `(a & b) | (b & cin) | (a & cin)` for `cout`), checks for mismatches with `!==`, and reports the final error count. The initial interconnection defect was detected by this testbench; the current committed design uses `sum1` and `cin` as inputs to the second half adder. Simulation screenshots are included, but the corrected run has not been independently reproduced here. X/Z input behavior is not part of the eight binary vectors.
