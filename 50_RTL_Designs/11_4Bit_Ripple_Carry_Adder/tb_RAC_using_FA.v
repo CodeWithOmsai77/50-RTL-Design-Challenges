@@ -18,7 +18,7 @@ RAC DUT (
 );
 
 initial begin
-    $dumpfile ("FA_using_HA.vcd");
+    $dumpfile ("RAC_using_FA.vcd");
     $dumpvars (0, tb_FA_using_HA);
 
     expected = 0;
