@@ -38,7 +38,7 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 | No. | Project | Link | No. | Project | Link |
 |---:|---|:---:|---:|---|:---:|
 | 01 | 2:1 MUX | [Open](./50_RTL_Designs/01_2to1_mux) | 11 | 4-Bit Ripple-Carry Adder | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
-| 02 | 8-Bit Parity Gen/Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) | — | — | — |
+| 02 | 8-Bit Parity Gen/Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) | 12 | 4-Bit Magnitude Comparator | [Open](./50_RTL_Designs/12_4Bit_Magnitude_Comparator) |
 | 03 | Boolean Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) | — | — | — |
 | 04 | 1:4 DEMUX | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) | — | — | — |
 | 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) | — | — | — |
@@ -99,7 +99,8 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── 08_Encoder_8to3_with_Valid_Output/
 │   ├── 09_Half_Adder/
 │   ├── 10_Full_Adder_From_Two_Half_Adder/
-│   └── 11_4Bit_Ripple_Carry_Adder/
+│   ├── 11_4Bit_Ripple_Carry_Adder/
+│   └── 12_4Bit_Magnitude_Comparator/
 ├── challenges/
 │   └── README.md
 ├── docs/
