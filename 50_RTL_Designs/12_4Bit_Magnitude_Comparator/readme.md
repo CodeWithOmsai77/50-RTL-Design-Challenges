@@ -45,3 +45,24 @@ PASS | a=1000 b=0111 | gt=1 eq=0 lt=0
 PASS | a=1111 b=1110 | gt=1 eq=0 lt=0
 PASS | a=1111 b=1111 | gt=0 eq=1 lt=0
 PASS: All 256 test cases passed
+```
+### 1. Console Monitor Output
+![Simulation console output](./images/console_output.png)
+
+### 2. GTKWave Waveform (Full)
+![GTKWave full simulation waveform](./images/waveform_full.png)
+
+### 3. GTKWave Waveform (Detailed)
+![GTKWave detailed simulation waveform](./images/waveform_detailed.png)
+
+## How to Run Simulation (Icarus Verilog & GTKWave)
+---
+```bash
+# Compile the design and testbench
+iverilog -g2012 -Wall -o mag_com.out mag_com.v mag_com_tb.v
+
+# Run the simulation
+vvp mag_com.out
+
+# Open the waveform in GTKWave
+gtkwave mag_com.vcd
