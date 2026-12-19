@@ -1,6 +1,6 @@
 # 12 - 4-Bit Magnitude Comparator
 
-A 4-bit magnitude comparator implemented in Verilog RTL that compares two 4-bit unsigned binary inputs (`a` and `b`) and drives three mutually exclusive single-bit outputs indicating whether `a` is greater than, equal to, or less than `b`.
+A parameterized magnitude comparator implemented in Verilog RTL that compares two unsigned binary inputs (4 bits each by default) (`a` and `b`) and drives three mutually exclusive single-bit outputs indicating whether `a` is greater than, equal to, or less than `b`.
 
 ---
 
@@ -8,8 +8,8 @@ A 4-bit magnitude comparator implemented in Verilog RTL that compares two 4-bit 
 
 | Port | Direction | Width | Description |
 |------|-----------|-------|-------------|
-| `a`  | Input     | 4-bit (`[3:0]`) | First operand |
-| `b`  | Input     | 4-bit (`[3:0]`) | Second operand |
+| `a`  | Input     | `WIDTH` bits (`[WIDTH-1:0]`) | First operand |
+| `b`  | Input     | `WIDTH` bits (`[WIDTH-1:0]`) | Second operand |
 | `gt` | Output    | 1-bit | High (`1`) when `a > b` |
 | `eq` | Output    | 1-bit | High (`1`) when `a == b` |
 | `lt` | Output    | 1-bit | High (`1`) when `a < b` |
@@ -26,7 +26,7 @@ A 4-bit magnitude comparator implemented in Verilog RTL that compares two 4-bit 
 
 ## Verification
 
-An exhaustive self-checking testbench was used to verify all **256** possible input combinations ($2^4 \times 2^4 = 256$), dumping waveforms to `mag_com.vcd`.
+The self-checking testbench enumerates **256** input combinations for the default `WIDTH = 4` ($2^4 \times 2^4 = 256$), compares all three outputs against independently calculated expected results, and dumps waveforms to `mag_com.vcd`. The committed project evidence reports all 256 cases passed. Other parameter widths are not documented as tested.
 
 ### Simulation Console Output (Truncated)
 
@@ -59,10 +59,11 @@ PASS: All 256 test cases passed
 ---
 ```bash
 # Compile the design and testbench
-iverilog -g2012 -Wall -o mag_com.out mag_com.v mag_com_tb.v
+iverilog -g2012 -Wall -o mag_com.out mag_com.v tb_mag_com.v
 
 # Run the simulation
 vvp mag_com.out
 
 # Open the waveform in GTKWave
 gtkwave mag_com.vcd
+```
