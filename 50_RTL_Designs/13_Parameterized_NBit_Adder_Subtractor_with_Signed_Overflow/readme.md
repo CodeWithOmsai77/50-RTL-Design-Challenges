@@ -110,27 +110,21 @@ gtkwave addsub.vcd
 
 ## Simulation Evidence
 
-The following four screenshots are already committed in the `images` folder.
-
-| Evidence | Image |
-|---|---|
-| Screenshot 1 | [View](./images/Screenshot%202026-12-22%20130040.png) |
-| Screenshot 2 | [View](./images/Screenshot%202026-12-22%20130056.png) |
-| Screenshot 3 | [View](./images/Screenshot%202026-12-22%20131539.png) |
-| Screenshot 4 | [View](./images/Screenshot%202026-12-22%20131920.png) |
-
-<details>
-<summary>Open simulation screenshots</summary>
+### Screenshot 1
 
 ![Simulation screenshot 1](./images/Screenshot%202026-12-22%20130040.png)
 
+### Screenshot 2
+
 ![Simulation screenshot 2](./images/Screenshot%202026-12-22%20130056.png)
+
+### Screenshot 3
 
 ![Simulation screenshot 3](./images/Screenshot%202026-12-22%20131539.png)
 
-![Simulation screenshot 4](./images/Screenshot%202026-12-22%20131920.png)
+### Screenshot 4
 
-</details>
+![Simulation screenshot 4](./images/Screenshot%202026-12-22%20131920.png)
 
 ## Known Limitations / Follow-Up
 
