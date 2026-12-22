@@ -39,7 +39,7 @@ The roadmap moves from fundamental combinational circuits toward arithmetic data
 |---:|---|:---:|---:|---|:---:|
 | 01 | 2:1 MUX | [Open](./50_RTL_Designs/01_2to1_mux) | 11 | 4-Bit Ripple-Carry Adder | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
 | 02 | 8-Bit Parity Gen/Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) | 12 | 4-Bit Magnitude Comparator | [Open](./50_RTL_Designs/12_4Bit_Magnitude_Comparator) |
-| 03 | Boolean Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) | — | — | — |
+| 03 | Boolean Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) | 13 | N-Bit Signed Adder/Subtractor | [Open](./50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow) |
 | 04 | 1:4 DEMUX | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) | — | — | — |
 | 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) | — | — | — |
 | 06 | 2:4 Decoder with Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable) | — | — | — |
@@ -100,7 +100,8 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── 09_Half_Adder/
 │   ├── 10_Full_Adder_From_Two_Half_Adder/
 │   ├── 11_4Bit_Ripple_Carry_Adder/
-│   └── 12_4Bit_Magnitude_Comparator/
+│   ├── 12_4Bit_Magnitude_Comparator/
+│   └── 13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/
 ├── challenges/
 │   └── README.md
 ├── docs/
