@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project 14 | Interactive ALU Waveform</title>
+<style>
+:root{color-scheme:dark;--bg:#09111f;--panel:#111f32;--edge:#253750;--text:#edf4ff;--muted:#9bb0ce;--accent:#65d6f5;--good:#69e3b0;--bad:#ff808d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+a{color:var(--accent)}.shell{max-width:1400px;margin:0 auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:18px;margin-bottom:18px}
+h1{font-size:clamp(21px,3vw,32px);margin:3px 0 8px;letter-spacing:-.03em}h2{font-size:15px;margin:0 0 12px}p{margin:0}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.13em;font-weight:700;text-transform:uppercase}
+.sub{color:var(--muted);max-width:750px}.pill{border:1px solid var(--edge);background:var(--panel);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:12px}
+.panel{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:17px;margin-bottom:16px}
+.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+button,input,select{background:#182b43;border:1px solid #38516f;border-radius:8px;color:var(--text);font:inherit;padding:8px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+button.primary{background:#1d6478;border-color:#2b8ba5}input[type=number]{width:110px}input[type=file]{max-width:100%}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
+.viewer{padding:0;overflow:hidden}.viewheading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+#canvasWrap{overflow-x:auto;position:relative;background:#0a1626;touch-action:pan-y;cursor:crosshair}
+canvas{display:block;width:100%;min-width:650px;height:450px}
+.hint{font-size:12px;color:var(--muted);padding:10px 17px;border-top:1px solid var(--edge)}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.signalList{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:7px}
+.sig{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#172940;font-size:13px}
+.sig input{accent-color:var(--accent)}.sig span{flex:1}.sig select{padding:3px 4px;font-size:12px;width:74px}
+.status{font-weight:600}.good{color:var(--good)}.bad{color:var(--bad)}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.val{padding:7px 10px;background:#172940;border-radius:7px;display:flex;justify-content:space-between;gap:8px;align-items:center}.val code{font-size:13px;color:var(--accent)}
+.note{margin-top:12px;color:var(--muted);font-size:12px}footer{color:var(--muted);font-size:12px;padding:10px 0 24px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.shell{padding:12px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="eyebrow">50 RTL Design Challenges / Project 14</div><h1>Interactive 4-bit ALU waveform</h1><p class="sub">Explore the actual Icarus Verilog VCD: 2,048 exhaustive input combinations, eight opcodes and live expected-versus-actual flags.</p></div><a class="pill" href="../../50_RTL_Designs/14_4Bit_Combinational_ALU/">Project source on GitHub</a></header>
+<div class="panel">
+ <div class="tools">
+  <button id="load" class="primary">Load repository VCD</button>
+  <label>Or open local VCD <input id="file" type="file" accept=".vcd,text/plain"></label>
+  <span id="status" class="status">Loading...</span>
+ </div>
+ <div class="meta"><span id="source">Source: Project 14 alu.vcd</span><span id="count"></span><span id="duration"></span><span>Time units: ns</span></div>
+</div>
+<div class="panel">
+<div class="tools">
+ <button id="zoomIn">+ Zoom in</button><button id="zoomOut">− Zoom out</button><button id="full">Fit all</button>
+ <button id="prev">← 1 testcase</button><button id="next">1 testcase →</button>
+ <label>Go to time (ns) <input id="jump" type="number" min="0" step="10" value="0"></label><button id="go">Go</button>
+ <span class="pill" id="window">—</span>
+</div>
+</div>
+<div class="panel viewer">
+<div class="viewheading"><h2 style="margin:0">Waveform traces</h2><span style="font-size:12px;color:var(--muted)">Click for cursor · Drag horizontally to pan · Scroll to see signals</span></div>
+<div id="canvasWrap"><canvas id="waves" role="img" aria-label="Interactive digital waveform plot"></canvas></div>
+<div class="hint" id="cursorInfo">Select a point on the waveform to inspect exact values. All data comes from the original VCD.</div>
+</div>
+<div class="layout">
+ <section class="panel"><h2>Displayed signals</h2><div id="signalList" class="signalList"></div><p class="note">Signals follow your saved GTKWave session. Format controls change bus labels, not the VCD data.</p></section>
+ <section class="panel"><h2>Values at cursor</h2><div id="match" class="pill" style="display:inline-block;margin-bottom:12px">—</div><div id="values" class="vals"></div><p class="note">These comparisons inspect result, Cout, zero and neg at the chosen simulation time.</p></section>
+</div>
+<footer>Static viewer. No external services, uploads, accounts, simulation backend or tracking. VCD parsing and drawing run entirely in your browser. GTKWave's .gtkw file is not executed here.</footer>
+</div>
+<script>
+"use strict";
+const VCD="../../50_RTL_Designs/14_4Bit_Combinational_ALU/alu.vcd";
+const ORDER=["A","B","op","result","expected_result","Cout","expected_cout","zero","expected_zero","neg","expected_neg"];
+const colors=["#ffca75","#c19bff","#8de4fb","#69e3b0","#b1f0cb","#ffa6c3","#ffcbd9","#e2c07d","#eaddaa","#e5a7ff","#bba4ff"];
+const $=id=>document.getElementById(id);
+let signals=[],byName=new Map(),maxT=1,scaleNs=0.001,viewStart=0,viewSpan=200,selected=0,drag=null,loaded=false;
+function parseVCD(data){
+  const rows=data.split(/\r?\n/),ids=new Map(),scopes=[],events=new Map();let time=0,unit=0.001;
+  for(const raw of rows){
+    const s=raw.trim();if(!s)continue;
+    if(s.startsWith("$timescale")){const q=s.match(/(\d+)\s*(fs|ps|ns|us|ms|s)/);if(q){let f={fs:1e-6,ps:1e-3,ns:1,us:1e3,ms:1e6,s:1e9};unit=Number(q[1])*f[q[2]];}continue;}
+    if(s.startsWith("$scope")){const q=s.split(/\s+/);scopes.push(q[2]);continue;}
+    if(s.startsWith("$upscope")){scopes.pop();continue;}
+    if(s.startsWith("$var")){
+      const m=s.match(/^\$var\s+\S+\s+(\d+)\s+(\S+)\s+(\S+)(?:\s+(\[[^\]]+\]))?\s+\$end$/);
+      if(m&&scopes.join(".")==="tb_alu"){
+        const entry={name:m[3],size:Number(m[1]),id:m[2],events:[],shown:ORDER.includes(m[3]),format:m[3]==="op"?"bin":(Number(m[1])>1?"hex":"bin"),color:colors[ORDER.indexOf(m[3])]||"#aabbcc"};
+        ids.set(m[2],entry);events.set(m[2],entry.events);
+      }
+      continue;
+    }
+    if(s.charAt(0)==="#"){time=Number(s.slice(1))*unit;continue;}
+    let id=null,val=null;
+    if(/^[01xXzZ]/.test(s)&&s.length>=2){id=s.slice(1);val=s[0].toLowerCase();}
+    else if(/^[bB][01xXzZ]+\s+\S+$/.test(s)){const z=s.split(/\s+/);id=z[1];val=z[0].slice(1).toLowerCase();}
+    if(id&&events.has(id)){const arr=events.get(id);if(!arr.length||arr[arr.length-1][1]!==val)arr.push([time,val]);}
+  }
+  signals=ORDER.map(n=>Array.from(ids.values()).find(s=>s.name===n)).filter(Boolean);
+  byName=new Map(signals.map(s=>[s.name,s])); maxT=Math.max(time,1);scaleNs=unit; viewStart=0;viewSpan=Math.min(maxT,160);selected=0;loaded=true;
+  if(signals.length<ORDER.length)throw new Error("Expected ALU signals missing from the VCD");
+}
+function firstAt(arr,t){let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid][0]<=t)lo=mid+1;else hi=mid;}return lo-1;}
+function rawAt(s,t){if(!s)return "x";const i=firstAt(s.events,t);return i<0?"x":s.events[i][1];}
+function bits(s,v){if(/[xz]/.test(v))return v.toUpperCase();return v.padStart(s.size,"0");}
+function fmt(s,v){if(/[xz]/.test(v))return bits(s,v);let n=parseInt(v,2);if(s.format==="dec")return String(n);if(s.format==="hex")return "0x"+n.toString(16).toUpperCase();return bits(s,v);}
+function tLabel(t){if(t<1)return t.toFixed(3)+" ns";return t.toFixed(t<100?2:0)+" ns";}
+const canvas=$("waves"),ctx=canvas.getContext("2d");
+function setStatus(msg,error){$("status").textContent=msg;$("status").className="status "+(error?"bad":"good");}
+function redraw(){
+ const shown=signals.filter(s=>s.shown);const width=Math.max(650,$("canvasWrap").clientWidth),rowH=34,top=42,bottom=20,height=Math.max(260,top+shown.length*rowH+bottom);
+ const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.fillStyle="#0a1626";ctx.fillRect(0,0,width,height);
+ const left=185,right=18,w=width-left-right,xAt=t=>left+(t-viewStart)/viewSpan*w,tAt=x=>viewStart+(x-left)/w*viewSpan,stop=viewStart+viewSpan;
+ ctx.fillStyle="#d7e8fc";ctx.font="12px system-ui";ctx.fillText("SIGNAL",14,25);ctx.fillText("TIME (ns)",left+8,15);
+ let step=Math.pow(10,Math.floor(Math.log10(viewSpan/8))),mult=[1,2,5,10].find(k=>viewSpan/(step*k)<12)||10;step*=mult;
+ for(let t=Math.ceil(viewStart/step)*step;t<=stop;t+=step){const x=xAt(t);ctx.strokeStyle="#203650";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top-8);ctx.lineTo(x,height);ctx.stroke();ctx.fillStyle="#7e9abb";ctx.fillText(t.toFixed(step>=1?0:2),x+3,31);}
+ shown.forEach((s,i)=>{
+   const y=top+i*rowH,mid=y+rowH*.52;ctx.fillStyle=i%2?"#0d1a2b":"#102035";ctx.fillRect(0,y,width,rowH);
+   ctx.fillStyle=s.color;ctx.font="12px ui-monospace, monospace";ctx.fillText(s.name,12,y+20);
+   ctx.strokeStyle="#263b56";ctx.beginPath();ctx.moveTo(left,y+rowH-.5);ctx.lineTo(width,y+rowH-.5);ctx.stroke();
+   const arr=s.events;let idx=Math.max(0,firstAt(arr,viewStart));const drawSeg=(start,end,value)=>{
+     const x1=Math.max(left,xAt(start)),x2=Math.min(width-right,xAt(end));
+     if(x2<=x1)return;
+     const binary=s.size===1;
+     ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=1.7;ctx.beginPath();
+     if(binary){let yy=value==="1"?y+8:value==="0"?y+rowH-8:mid;ctx.moveTo(x1,yy);ctx.lineTo(x2,yy);ctx.stroke();}
+     else{ctx.lineWidth=1.15;ctx.strokeRect(x1,y+8,x2-x1,rowH-16);if(x2-x1>31){ctx.save();ctx.beginPath();ctx.rect(x1+3,y,x2-x1-5,rowH);ctx.clip();ctx.font="11px ui-monospace,monospace";ctx.fillText(fmt(s,value),x1+6,y+21);ctx.restore();}}
+   };
+   let t=Math.max(0,viewStart),val=arr[idx]?arr[idx][1]:"x";
+   for(let j=idx+1;j<=arr.length;j++){const ev=arr[j],end=ev?Math.min(ev[0],stop):stop;drawSeg(t,end,val);if(!ev||ev[0]>stop)break;t=ev[0];val=ev[1];if(s.size===1){ctx.strokeStyle=s.color;ctx.beginPath();ctx.moveTo(xAt(t),y+7);ctx.lineTo(xAt(t),y+rowH-7);ctx.stroke();}}
+ });
+ const cx=xAt(selected);if(cx>=left&&cx<=width-right){ctx.strokeStyle="#fff1a5";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,top-12);ctx.lineTo(cx,height);ctx.stroke();ctx.fillStyle="#fff1a5";ctx.fillText(tLabel(selected),Math.min(cx+7,width-110),height-4);}
+ $("window").textContent=tLabel(viewStart)+" — "+tLabel(Math.min(maxT,stop))+" / "+tLabel(maxT);
+ $("cursorInfo").textContent="Cursor "+tLabel(selected)+" · Click/drag for navigation · +/− to zoom · ←/→ to move one 10 ns test case";
+}
+function detail(){
+ $("values").replaceChildren();
+ for(const s of signals){const el=document.createElement("div");el.className="val";const a=document.createElement("span"),b=document.createElement("code");a.textContent=s.name;b.textContent=fmt(s,rawAt(s,selected));el.append(a,b);$("values").append(el);}
+ const pairs=[["result","expected_result"],["Cout","expected_cout"],["zero","expected_zero"],["neg","expected_neg"]],match=pairs.every(([a,b])=>{const x=byName.get(a),y=byName.get(b);return bits(x,rawAt(x,selected))===bits(y,rawAt(y,selected));});
+ const el=$("match");el.textContent=match?"All four outputs match":"Mismatch or unsettled output";el.className="pill "+(match?"good":"bad");
+}
+function signalControls(){
+ $("signalList").replaceChildren();
+ for(const s of signals){const label=document.createElement("label");label.className="sig";const box=document.createElement("input");box.type="checkbox";box.checked=s.shown;box.addEventListener("change",()=>{s.shown=box.checked;redraw();});const name=document.createElement("span");name.textContent=s.name;name.style.color=s.color;label.append(box,name);
+ if(s.size>1){const sel=document.createElement("select");for(const [v,t] of [["bin","Bin"],["hex","Hex"],["dec","Dec"]]){const o=document.createElement("option");o.value=v;o.textContent=t;sel.append(o);}sel.value=s.format;sel.addEventListener("change",()=>{s.format=sel.value;redraw();detail();});label.append(sel);}
+ $("signalList").append(label);
+ }
+}
+function clamp(){viewSpan=Math.max(.1,Math.min(maxT,viewSpan));viewStart=Math.min(Math.max(0,viewStart),Math.max(0,maxT-viewSpan));selected=Math.max(0,Math.min(maxT,selected));}
+function zoom(factor){const center=selected>=viewStart&&selected<=viewStart+viewSpan?selected:viewStart+viewSpan/2;viewSpan*=factor;viewStart=center-viewSpan/2;clamp();redraw();}
+function cursorAt(x){const left=185,w=canvas.clientWidth-left-18;selected=viewStart+(x-left)/w*viewSpan;clamp();redraw();detail();}
+canvas.addEventListener("pointerdown",e=>{if(!loaded)return;canvas.setPointerCapture(e.pointerId);drag={x:e.offsetX,start:viewStart,moved:false};cursorAt(e.offsetX);});
+canvas.addEventListener("pointermove",e=>{if(!drag||!loaded)return;const delta=e.offsetX-drag.x;if(Math.abs(delta)>4)drag.moved=true;if(drag.moved){viewStart=drag.start-delta/(canvas.clientWidth-203)*viewSpan;clamp();redraw();}});
+canvas.addEventListener("pointerup",()=>{drag=null;});canvas.addEventListener("pointercancel",()=>{drag=null;});
+canvas.addEventListener("wheel",e=>{if(!loaded)return;if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY>0?1.25:.8);}else if(e.shiftKey){e.preventDefault();viewStart+=e.deltaY/800*viewSpan;clamp();redraw();}},{passive:false});
+$("zoomIn").onclick=()=>{if(loaded)zoom(.5)};$("zoomOut").onclick=()=>{if(loaded)zoom(2)};
+$("full").onclick=()=>{if(loaded){viewStart=0;viewSpan=maxT;clamp();redraw();}};
+function advance(d){if(!loaded)return;selected=Math.min(maxT,Math.max(0,Math.round(selected/10)*10+d));if(selected<viewStart||selected>viewStart+viewSpan){viewStart=selected-viewSpan*.2;clamp();}redraw();detail();}
+$("prev").onclick=()=>advance(-10);$("next").onclick=()=>advance(10);
+$("go").onclick=()=>{if(!loaded)return;const t=Number($("jump").value);if(!Number.isFinite(t))return;selected=Math.max(0,Math.min(maxT,t));viewStart=selected-viewSpan*.2;clamp();redraw();detail();};
+async function loadText(data,source){try{parseVCD(data);signalControls();clamp();redraw();detail();$("source").textContent="Source: "+source;$("count").textContent="2,048 test cases";$("duration").textContent="Duration: "+tLabel(maxT);setStatus("VCD loaded");}catch(err){setStatus(err.message,true);}}
+$("load").onclick=async()=>{setStatus("Loading waveform...");try{const response=await fetch(VCD,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);await loadText(await response.text(),"Project 14 repository VCD");}catch(err){setStatus("Unable to load repository VCD ("+err.message+"). Open a local .vcd instead.",true);}};
+$("file").onchange=async e=>{const f=e.target.files[0];if(f)await loadText(await f.text(),f.name);};
+new ResizeObserver(()=>{if(loaded)redraw();}).observe($("canvasWrap"));
+$("load").click();
+</script>
+</body>
+</html>
