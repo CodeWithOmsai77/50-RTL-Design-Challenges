@@ -1,0 +1,60 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Wed Dec 23 07:50:55 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/14_4Bit_Combinational_ALU/alu.vcd"
+[dumpfile_mtime] "Wed Dec 23 07:48:10 2026"
+[dumpfile_size] 148686
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/14_4Bit_Combinational_ALU/alu.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-16.375214 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 190
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@22
+tb_alu.A[3:0]
+@200
+-
+@22
+tb_alu.B[3:0]
+@200
+-
+@28
+tb_alu.op[2:0]
+@200
+-
+@22
+tb_alu.result[3:0]
+@200
+-
+@22
+tb_alu.expected_result[3:0]
+@200
+-
+@28
+tb_alu.Cout
+@200
+-
+@28
+tb_alu.expected_cout
+@200
+-
+@28
+tb_alu.zero
+@200
+-
+@28
+tb_alu.expected_zero
+@200
+-
+@28
+tb_alu.neg
+@200
+-
+@29
+tb_alu.expected_neg
+[pattern_trace] 1
+[pattern_trace] 0
