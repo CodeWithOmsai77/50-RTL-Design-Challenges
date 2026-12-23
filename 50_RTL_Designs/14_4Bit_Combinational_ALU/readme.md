@@ -59,6 +59,14 @@ iverilog -g2012 -Wall -o sim.out alu.v tb_alu.v
 vvp sim.out
 ```
 
+## Interactive Waveform in Your Browser
+
+The project includes a **browser-based waveform viewer** which loads the committed `alu.vcd` file and displays the full 2048-test simulation. You can zoom, pan, select signals and examine the four output flags against their expected values without installing GTKWave.
+
+**[Open the interactive ALU waveform viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)**
+
+> GitHub Pages must be enabled once for the link above to work. In this repository, go to **Settings → Pages → Build and deployment → Deploy from a branch**, choose **main**, folder **/docs**, and save. The viewer source is in [`docs/waveform-viewer/index.html`](../../docs/waveform-viewer/index.html). The site loads the VCD from the same repository; no external server is required. If Pages is not yet enabled, the link may return 404.
+
 ## Open the Complete GTKWave Simulation
 
 Both the waveform data and the saved GTKWave session are included in this folder. Download the files together or clone the repository, then run:
