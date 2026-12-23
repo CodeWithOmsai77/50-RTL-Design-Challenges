@@ -13,7 +13,7 @@ wire [WIDTH-1:0] modified_b;
 // Arithmetic logic
 always @(*) begin
 if (sub == 0) begin
-    result = a + b;;
+    result = a + b;
 end
 else begin
     result = a + ~b + 1'b1;
