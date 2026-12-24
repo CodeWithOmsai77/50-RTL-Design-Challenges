@@ -1,5 +1,7 @@
 # Project 13 — Parameterized N-Bit Adder/Subtractor with Signed Overflow
 
+**[View Interactive Waveform — Project 13](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=13)**
+
 ![Verilog RTL](https://img.shields.io/badge/RTL-Verilog-2563EB?style=flat-square)
 ![Verification](https://img.shields.io/badge/Verification-Exhaustive%208--bit%20Inputs-16A34A?style=flat-square)
 ![Simulation](https://img.shields.io/badge/Simulation-Icarus%20Verilog%20%7C%20GTKWave-64748B?style=flat-square)
