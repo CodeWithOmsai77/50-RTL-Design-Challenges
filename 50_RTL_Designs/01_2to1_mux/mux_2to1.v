@@ -3,5 +3,5 @@ module mux_2to1 (
     output Y
 );
 
-assign Y = S ? A : B;
+assign Y = S ? B : A;
 endmodule 
