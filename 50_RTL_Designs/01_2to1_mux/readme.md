@@ -1,5 +1,7 @@
 # 2-to-1 Multiplexer (2:1 MUX) RTL Design
 
+**[View Interactive Waveform — Project 01](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=01)**
+
 A 2-to-1 multiplexer selects one of two input lines and forwards the selected input to a single output line based on the value of a selection signal (`sel`).
 
 ---
