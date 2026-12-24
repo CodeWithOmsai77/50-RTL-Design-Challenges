@@ -1,5 +1,7 @@
 # Project 07 — 8-to-3 Encoder with Invalid-Input Flag
 
+**[View Interactive Waveform — Project 07](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=07)**
+
 ## Overview
 
 This project implements a combinational 8-to-3 binary encoder with an active-high `invalid` flag for non-one-hot inputs.
