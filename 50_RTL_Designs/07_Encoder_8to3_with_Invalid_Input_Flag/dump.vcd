@@ -1,0 +1,96 @@
+$date
+	Tue Dec 15 05:27:14 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_encoder_8to3_with_invalid_flag $end
+$var wire 3 ! Y [2:0] $end
+$var reg 8 " d [7:0] $end
+$var reg 8 # expected [7:0] $end
+$var integer 32 $ error [31:0] $end
+$var integer 32 % i [31:0] $end
+$scope module DUT $end
+$var wire 8 & d [7:0] $end
+$var wire 1 ' invalid $end
+$var reg 3 ( Y [2:0] $end
+$var integer 32 ) i [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b1000 )
+b0 (
+0'
+b1 &
+b0 %
+bx $
+b0 #
+b1 "
+b0 !
+$end
+#10
+b1 !
+b1 (
+b1000 )
+b1 #
+b10 "
+b10 &
+b1 %
+#20
+b1000 )
+b10 !
+b10 (
+b10 #
+b100 "
+b100 &
+b10 %
+#30
+b1000 )
+b11 !
+b11 (
+b11 #
+b1000 "
+b1000 &
+b11 %
+#40
+b1000 )
+b100 !
+b100 (
+b100 #
+b10000 "
+b10000 &
+b100 %
+#50
+b1000 )
+b101 !
+b101 (
+b101 #
+b100000 "
+b100000 &
+b101 %
+#60
+b1000 )
+b110 !
+b110 (
+b110 #
+b1000000 "
+b1000000 &
+b110 %
+#70
+b1000 )
+b111 !
+b111 (
+b111 #
+b10000000 "
+b10000000 &
+b111 %
+#80
+b1000 %

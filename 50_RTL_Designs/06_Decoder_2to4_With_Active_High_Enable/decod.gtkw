@@ -1,0 +1,40 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:33:20 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable/decoder_2to4_with_en.vcd"
+[dumpfile_mtime] "Mon Dec 14 14:50:19 2026"
+[dumpfile_size] 801
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable/decod.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-4.762119 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 134
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@420
+tb_decoder_2to4_with_en.i
+@200
+-
+@28
+tb_decoder_2to4_with_en.En
+@200
+-
+@28
+tb_decoder_2to4_with_en.I[1:0]
+@200
+-
+@22
+tb_decoder_2to4_with_en.Y[3:0]
+@200
+-
+@22
+tb_decoder_2to4_with_en.expected[3:0]
+@200
+-
+@421
+tb_decoder_2to4_with_en.error
+[pattern_trace] 1
+[pattern_trace] 0

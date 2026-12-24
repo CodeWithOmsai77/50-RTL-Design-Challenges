@@ -1,0 +1,53 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:43:32 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/12_4Bit_Magnitude_Comparator/mag_com.vcd"
+[dumpfile_mtime] "Sat Dec 19 06:21:27 2026"
+[dumpfile_size] 9356
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/12_4Bit_Magnitude_Comparator/mag.gtkw"
+[timestart] 139900
+[size] 1920 1033
+[pos] -27 -24
+*-16.303116 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 118
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@22
+tb_mag_com.a[3:0]
+@200
+-
+@22
+tb_mag_com.b[3:0]
+@200
+-
+@28
+tb_mag_com.gt
+@200
+-
+@28
+tb_mag_com.expected_gt
+@200
+-
+@28
+tb_mag_com.eq
+@200
+-
+@28
+tb_mag_com.expected_eq
+@200
+-
+@28
+tb_mag_com.lt
+@200
+-
+@28
+tb_mag_com.expected_lt
+@200
+-
+-
+@421
+tb_mag_com.errors
+[pattern_trace] 1
+[pattern_trace] 0

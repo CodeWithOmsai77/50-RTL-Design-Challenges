@@ -1,0 +1,48 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:40:14 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/FA_using_HA.vcd"
+[dumpfile_mtime] "Fri Dec 18 06:27:12 2026"
+[dumpfile_size] 1173
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/FA.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-4.762119 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 134
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@28
+tb_FA_using_HA.a
+@200
+-
+@28
+tb_FA_using_HA.b
+@200
+-
+@28
+tb_FA_using_HA.cin
+@200
+-
+@28
+tb_FA_using_HA.sum
+@200
+-
+@28
+tb_FA_using_HA.expected_sum
+@200
+-
+@28
+tb_FA_using_HA.cout
+@200
+-
+@28
+tb_FA_using_HA.expected_cout
+@200
+-
+@421
+tb_FA_using_HA.error
+[pattern_trace] 1
+[pattern_trace] 0

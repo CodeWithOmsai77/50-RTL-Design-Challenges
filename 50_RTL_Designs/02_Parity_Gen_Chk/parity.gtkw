@@ -1,0 +1,40 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:28:44 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/02_Parity_Gen_Chk/parity.vcd"
+[dumpfile_mtime] "Sun Dec 13 16:15:06 2026"
+[dumpfile_size] 42043
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/02_Parity_Gen_Chk/parity.gtkw"
+[timestart] 3808200
+[size] 1920 1033
+[pos] -27 -24
+*-16.237673 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 110
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@22
+tb_parity_gen_chk.data[7:0]
+@200
+-
+@28
+tb_parity_gen_chk.parity_bit
+@200
+-
+@22
+tb_parity_gen_chk.rx[8:0]
+@200
+-
+@28
+tb_parity_gen_chk.error
+@200
+-
+@420
+tb_parity_gen_chk.bit1
+@200
+-
+@421
+tb_parity_gen_chk.bit2
+[pattern_trace] 1
+[pattern_trace] 0

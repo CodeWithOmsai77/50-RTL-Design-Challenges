@@ -1,0 +1,59 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:37:53 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/08_Encoder_8to3_with_Valid_Output/encoder_8to3.vcd"
+[dumpfile_mtime] "Thu Dec 17 15:27:22 2026"
+[dumpfile_size] 19563
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/08_Encoder_8to3_with_Valid_Output/end_valid.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-13.312793 23940 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@420
+tb_pri_enc.i
+@200
+-
+@420
+tb_pri_enc.j
+@200
+-
+@420
+tb_pri_enc.count
+@200
+-
+-
+-
+@22
+tb_pri_enc.d[7:0]
+@200
+-
+@28
+tb_pri_enc.Y[2:0]
+@200
+-
+@28
+tb_pri_enc.expected_y[2:0]
+@200
+-
+@28
+tb_pri_enc.valid
+@200
+-
+@28
+tb_pri_enc.expected_valid
+@200
+-
+@420
+tb_pri_enc.invalid_count
+@200
+-
+-
+@421
+tb_pri_enc.errors
+[pattern_trace] 1
+[pattern_trace] 0

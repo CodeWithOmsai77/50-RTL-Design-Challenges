@@ -1,0 +1,62 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:41:25 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/11_4Bit_Ripple_Carry_Adder/RAC_using_FA.vcd"
+[dumpfile_mtime] "Fri Dec 18 07:12:33 2026"
+[dumpfile_size] 32172
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/11_4Bit_Ripple_Carry_Adder/RAC.gtkw"
+[timestart] 241
+[size] 1920 1033
+[pos] -27 -24
+*-7.353325 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 134
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@420
+tb_FA_using_HA.i
+@200
+-
+@420
+tb_FA_using_HA.j
+@200
+-
+@420
+tb_FA_using_HA.k
+@200
+-
+@22
+tb_FA_using_HA.a[3:0]
+@200
+-
+@22
+tb_FA_using_HA.b[3:0]
+@200
+-
+@28
+tb_FA_using_HA.cin
+@200
+-
+@22
+tb_FA_using_HA.sum[3:0]
+@200
+-
+@28
+tb_FA_using_HA.cout
+@200
+-
+@22
+tb_FA_using_HA.expected[4:0]
+@200
+-
+@420
+tb_FA_using_HA.pass_count
+@200
+-
+@420
+tb_FA_using_HA.fail_count
+@201
+-
+[pattern_trace] 1
+[pattern_trace] 0

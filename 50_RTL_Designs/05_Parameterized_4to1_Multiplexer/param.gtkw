@@ -1,0 +1,52 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:32:29 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/05_Parameterized_4to1_Multiplexer/param_mux_4to1.vcd"
+[dumpfile_mtime] "Mon Dec 14 14:11:29 2026"
+[dumpfile_size] 1106
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/05_Parameterized_4to1_Multiplexer/param.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-3.479821 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 134
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@420
+tb_param_mux_4to1.i
+@200
+-
+@22
+tb_param_mux_4to1.in0[7:0]
+@200
+-
+@22
+tb_param_mux_4to1.in1[7:0]
+@200
+-
+@22
+tb_param_mux_4to1.in2[7:0]
+@200
+-
+@22
+tb_param_mux_4to1.in3[7:0]
+@200
+-
+@28
+tb_param_mux_4to1.Sel[1:0]
+@200
+-
+@22
+tb_param_mux_4to1.Y[7:0]
+@200
+-
+@22
+tb_param_mux_4to1.expected[7:0]
+@200
+-
+@421
+tb_param_mux_4to1.errors
+[pattern_trace] 1
+[pattern_trace] 0

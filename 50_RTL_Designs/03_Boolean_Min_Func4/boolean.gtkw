@@ -1,0 +1,40 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:30:18 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/03_Boolean_Min_Func4/Boolean.vcd"
+[dumpfile_mtime] "Mon Dec 14 06:29:42 2026"
+[dumpfile_size] 1273
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/03_Boolean_Min_Func4/boolean.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-13.467340 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 94
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@22
+tb_Boolean_Min_Func.in[3:0]
+@200
+-
+@420
+tb_Boolean_Min_Func.checked
+@200
+-
+@28
+tb_Boolean_Min_Func.expected
+@200
+-
+@420
+tb_Boolean_Min_Func.errors
+@200
+-
+@28
+tb_Boolean_Min_Func.f
+@200
+-
+@421
+tb_Boolean_Min_Func.i
+[pattern_trace] 1
+[pattern_trace] 0

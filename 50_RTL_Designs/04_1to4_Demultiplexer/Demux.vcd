@@ -1,0 +1,80 @@
+$date
+	Mon Dec 14 08:06:18 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_demux_1to4 $end
+$var wire 4 ! Y [3:0] $end
+$var reg 1 " I $end
+$var reg 2 # Sel [1:0] $end
+$var reg 4 $ expected [3:0] $end
+$var integer 32 % errors [31:0] $end
+$var integer 32 & i [31:0] $end
+$scope module DUT $end
+$var wire 1 " I $end
+$var wire 2 ' Sel [1:0] $end
+$var reg 4 ( Y [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 (
+b0 '
+b0 &
+b0 %
+b0 $
+b0 #
+0"
+b0 !
+$end
+#5
+b1 #
+b1 '
+b1 &
+#10
+b10 #
+b10 '
+b10 &
+#15
+b11 #
+b11 '
+b11 &
+#20
+b1 !
+b1 (
+b0 #
+b0 '
+1"
+b0 &
+#25
+b10 !
+b10 (
+b1 #
+b1 '
+b1 &
+b1 $
+#30
+b100 !
+b100 (
+b10 #
+b10 '
+b10 &
+b10 $
+#35
+b1000 !
+b1000 (
+b11 #
+b11 '
+b11 &
+b100 $
+#40
+b100 &
+b1000 $

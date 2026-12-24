@@ -1,0 +1,58 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:34:49 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/encoder_8to3.vcd"
+[dumpfile_mtime] "Tue Dec 15 05:47:19 2026"
+[dumpfile_size] 19379
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/enc.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-12.112792 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@420
+tb_encoder_8to3_with_invalid_flag.i
+@200
+-
+@420
+tb_encoder_8to3_with_invalid_flag.j
+@200
+-
+@22
+tb_encoder_8to3_with_invalid_flag.d[7:0]
+@200
+-
+@28
+tb_encoder_8to3_with_invalid_flag.Y[2:0]
+@200
+-
+@28
+tb_encoder_8to3_with_invalid_flag.expected_y[2:0]
+@200
+-
+@420
+tb_encoder_8to3_with_invalid_flag.count
+@200
+-
+@420
+tb_encoder_8to3_with_invalid_flag.valid_count
+@200
+-
+@28
+tb_encoder_8to3_with_invalid_flag.invalid
+@200
+-
+@420
+tb_encoder_8to3_with_invalid_flag.invalid_count
+@200
+-
+@420
+tb_encoder_8to3_with_invalid_flag.errors
+@201
+-
+[pattern_trace] 1
+[pattern_trace] 0

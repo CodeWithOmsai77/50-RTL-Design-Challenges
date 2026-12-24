@@ -1,0 +1,52 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:46:15 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/addsub.vcd"
+[dumpfile_mtime] "Tue Dec 22 07:26:18 2026"
+[dumpfile_size] 15787277
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/Nbit.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-18.475214 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 190
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@22
+tb_addsub.a[7:0]
+@200
+-
+@22
+tb_addsub.b[7:0]
+@200
+-
+@28
+tb_addsub.sub
+@200
+-
+@22
+tb_addsub.result[7:0]
+@200
+-
+@22
+tb_addsub.expected_result[7:0]
+@200
+-
+@28
+tb_addsub.ovf
+@200
+-
+@28
+tb_addsub.expected_ovf
+@200
+-
+@22
+tb_addsub.expected_result[7:0]
+@200
+-
+@421
+tb_addsub.passed
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,40 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 24 06:31:13 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/04_1to4_Demultiplexer/Demux.vcd"
+[dumpfile_mtime] "Mon Dec 14 08:06:18 2026"
+[dumpfile_size] 792
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/04_1to4_Demultiplexer/demux.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-2.788668 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 134
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@420
+tb_demux_1to4.i
+@200
+-
+@28
+tb_demux_1to4.I
+@200
+-
+@28
+tb_demux_1to4.Sel[1:0]
+@200
+-
+@22
+tb_demux_1to4.Y[3:0]
+@200
+-
+@22
+tb_demux_1to4.expected[3:0]
+@200
+-
+@421
+tb_demux_1to4.errors
+[pattern_trace] 1
+[pattern_trace] 0
