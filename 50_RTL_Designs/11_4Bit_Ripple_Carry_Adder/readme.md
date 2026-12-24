@@ -1,5 +1,7 @@
 # 4-Bit Ripple Carry Adder
 
+**[View Interactive Waveform — Project 11](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=11)**
+
 A Verilog implementation of a **4-bit Ripple Carry Adder (RCA)** built structurally using **four 1-bit Full Adder** instances. It computes the 4-bit arithmetic sum and final carry-out of two 4-bit binary inputs (`a`, `b`) and a single-bit carry-in (`cin`).
 
 ## Overview
