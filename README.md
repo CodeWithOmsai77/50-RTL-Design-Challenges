@@ -10,36 +10,15 @@
   <img src="https://img.shields.io/badge/Focus-RTL%20Design%20%26%20Verification-7C3AED?style=flat-square" alt="RTL design and verification" />
 </p>
 
-## Interactive Waveform Viewer
-
-**[Open the shared RTL waveform viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)**
-
-Browse waveforms for projects that include a committed `.vcd` file, adjust signals, zoom and slide through timing, and compare actual with expected traces when available. The project selector discovers new VCDs without needing a separate viewer for each challenge.
-
-[How to add waveforms for new projects](./docs/waveform-viewer/README.md) — add a `.vcd` to the project folder; `.gtkw` is optional for desktop GTKWave and is not waveform data.
-
----
-
-A structured, hands-on journey through **50 RTL design challenges**, progressing from beginner-level combinational logic to advanced sequential systems and integrated hardware blocks.
-
-The repository documents the process of translating hardware specifications into synthesizable Verilog-2001, developing independent testbenches, running simulations, inspecting waveforms, debugging failures, and recording verification evidence.
-
-Designs are primarily written in Verilog HDL. Compilation uses Icarus Verilog with `-g2012` where shown in project instructions. Testbenches may use SystemVerilog features; the applicable language and verification scope are documented per project.
-
-**[Open the GitHub repository](https://github.com/CodeWithOmsai77/50-RTL-Design-Challenges)**
-
----
+A hands-on collection of **50 RTL design challenges**, covering synthesizable Verilog/SystemVerilog, self-checking testbenches, simulation, and waveform verification.
 
 ## Challenge Roadmap
 
-| Level | Project Range | Number of Projects | Verified Complete |
-|---|---:|---:|---:|
-| Beginner | 01–20 | 20 | 3 |
-| Intermediate | 21–40 | 20 | 0 |
-| Advanced | 41–50 | 10 | 0 |
-| **Total** | **01–50** | **50** | **3** |
+**Beginner:** 01–20 · **Intermediate:** 21–40 · **Advanced:** 41–50
 
-The roadmap moves from fundamental combinational circuits toward arithmetic datapaths, sequential logic, counters, finite-state machines, interfaces, FIFOs, arbitration, and integrated designs. Individual project titles and specifications follow the challenge workbook.
+## Interactive Waveform Viewer
+
+**[Open Interactive Waveform Viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)**
 
 ## Project Index
 
