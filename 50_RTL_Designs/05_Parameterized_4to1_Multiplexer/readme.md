@@ -1,5 +1,7 @@
 # Project 05 — Parameterized 4-to-1 Multiplexer
 
+**[View Interactive Waveform — Project 05](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=05)**
+
 A Verilog-2001 implementation of a 4-to-1 multiplexer whose data-input and output widths are controlled by the `WIDTH` parameter.
 
 ## Design Overview
