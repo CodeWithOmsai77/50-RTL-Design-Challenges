@@ -1,5 +1,7 @@
 # 12 - 4-Bit Magnitude Comparator
 
+**[View Interactive Waveform — Project 12](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=12)**
+
 A parameterized magnitude comparator implemented in Verilog RTL that compares two unsigned binary inputs (4 bits each by default) (`a` and `b`) and drives three mutually exclusive single-bit outputs indicating whether `a` is greater than, equal to, or less than `b`.
 
 ---
