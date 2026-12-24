@@ -19,7 +19,7 @@ button.primary{background:#1d6478;border-color:#2b8ba5}input[type=number]{width:
 .meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
 .viewer{padding:0;overflow:hidden}.viewheading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
 #canvasWrap{overflow-x:auto;position:relative;background:#0a1626;touch-action:pan-y;cursor:grab}#canvasWrap.dragging{cursor:grabbing}canvas{touch-action:none}
-canvas{display:block;width:100%;min-width:650px;height:450px}
+canvas{display:block;width:100%;min-width:650px;height:450px}button,input,select{transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}button:active{transform:translateY(1px)}.viewer{box-shadow:0 10px 35px rgba(0,0,0,.13)}.waveform-timeline input[type=range]{touch-action:pan-x}
 .hint{font-size:12px;color:var(--muted);padding:10px 17px;border-top:1px solid var(--edge)}
 .layout{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
 .signalList{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:7px}
@@ -73,60 +73,57 @@ const colors=["#ffca75","#c19bff","#8de4fb","#69e3b0","#b1f0cb","#ffa6c3","#ffcb
 const $=id=>document.getElementById(id);
 let signals=[],byName=new Map(),maxT=1,scaleNs=0.001,viewStart=0,viewSpan=200,selected=0,drag=null,loaded=false;
 let projects=[{path:PROJECT14,title:"14 — 4Bit Combinational ALU"}];
-function parseVCD(data){
+async function parseVCD(data){
+ // Parse once, in non-blocking chunks. Only retain signals from the top-level testbench.
  const units={fs:1e-6,ps:1e-3,ns:1,us:1e3,ms:1e6,s:1e9};
- const ts=data.match(/\$timescale\s+(\d+)\s*(fs|ps|ns|us|ms|s)\s+\$end/i);
- const unit=ts?Number(ts[1])*units[ts[2].toLowerCase()]:.001;
+ const match=data.match(/\$timescale\s+(\d+)\s*(fs|ps|ns|us|ms|s)\s+\$end/i);
+ const unit=match?Number(match[1])*units[match[2].toLowerCase()]:.001;
  const lines=data.split(/\r?\n/);
- const scopes=[],all=[],ids=new Map();let time=0,head=true;
- for(const raw of lines){
-  const x=raw.trim();if(!x)continue;
-  if(head){
-   if(x.startsWith("$scope")){const p=x.split(/\s+/);scopes.push(p[2]);}
-   else if(x.startsWith("$upscope"))scopes.pop();
-   else if(x.startsWith("$var")){
-    const p=x.split(/\s+/);
+ let all=[],ids=new Map(),scopes=[],time=0,header=true,rootScope="";
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i].trim();if(!line)continue;
+  if(header){
+   if(line.startsWith("$scope")){const p=line.split(/\s+/);scopes.push(p[2]);}
+   else if(line.startsWith("$upscope"))scopes.pop();
+   else if(line.startsWith("$var")){
+    const p=line.split(/\s+/);
     if(p.length>=6){
-     const size=Number(p[2]),id=p[3],name=p[4];
-     if(Number.isFinite(size)&&size>0){
-      const signal={name,scope:scopes.join("."),size,id,events:[],shown:false,format:(size>1?"hex":"bin"),color:"#aabbcc"};
-      all.push(signal);
-     }
+     const size=Number(p[2]);
+     if(Number.isFinite(size)&&size>0)all.push({name:p[4],scope:scopes.join("."),size,id:p[3],events:[],shown:false,format:size>1?"hex":"bin",color:"#aabbcc"});
     }
    }
-   else if(x.startsWith("$enddefinitions")){head=false;}
-   continue;
+   else if(line.startsWith("$enddefinitions")){
+    header=false;
+    const roots=all.filter(v=>v.scope.split(".").length===1);
+    rootScope=roots.find(v=>/^tb/i.test(v.scope))?.scope||roots[0]?.scope||all[0]?.scope||"";
+    const seen=new Set();
+    all=all.filter(v=>v.scope===rootScope&&!seen.has(v.name)&&seen.add(v.name));
+    ids=new Map(all.map(v=>[v.id,v.events]));
+   }
+  }else{
+   if(line[0]==="#"){time=Number(line.slice(1))*unit;}
+   else{
+    let id,val;
+    if(/^[01xXzZ]/.test(line)&&line.length>1){id=line.slice(1);val=line[0].toLowerCase();}
+    else if((line[0]==="b"||line[0]==="B")&&line.includes(" ")){
+     const sep=line.lastIndexOf(" ");id=line.slice(sep+1);val=line.slice(1,sep).toLowerCase();
+    }
+    const events=ids.get(id);
+    if(events&&val&&(!events.length||events[events.length-1][1]!==val))events.push([time,val]);
+   }
   }
-  if(x[0]==="#"){time=Number(x.slice(1))*unit;continue;}
-  let id,val;
-  if(/^[01xXzZ]/.test(x)&&x.length>=2){id=x.slice(1);val=x[0].toLowerCase();}
-  else if(/^[bB][01xXzZ]+\s+\S+$/.test(x)){const parts=x.split(/\s+/);id=parts[1];val=parts[0].slice(1).toLowerCase();}
-  if(id&&ids.has(id)){const arr=ids.get(id);if(!arr.length||arr[arr.length-1][1]!==val)arr.push([time,val]);}
+  if(i>0&&i%32000===0){
+   setStatus("Parsing waveform "+Math.round(i/lines.length*100)+"%...");
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
  }
- // Prioritize testbench root signals, but allow any module hierarchy.
- const roots=all.filter(v=>v.scope.split(".").length===1);
- const selectedScope=roots.find(v=>/^tb/i.test(v.scope))?.scope||roots[0]?.scope||all[0]?.scope;
- let unique=all.filter(v=>v.scope===selectedScope);
- if(!unique.length)unique=all;
- const seen=new Set();unique=unique.filter(v=>{if(seen.has(v.name))return false;seen.add(v.name);return true;});
- // Reparse value changes after identifying the root signals: no assumption about VCD modules.
- ids.clear();for(const v of unique)ids.set(v.id,v.events);
- time=0;
- for(const raw of lines){
-  const x=raw.trim();if(!x)continue;
-  if(x[0]==="#"){time=Number(x.slice(1))*unit;continue;}
-  let id,val;
-  if(/^[01xXzZ]/.test(x)&&x.length>=2){id=x.slice(1);val=x[0].toLowerCase();}
-  else if(/^[bB][01xXzZ]+\s+\S+$/.test(x)){const p=x.split(/\s+/);id=p[1];val=p[0].slice(1).toLowerCase();}
-  if(id&&ids.has(id)){const arr=ids.get(id);if(!arr.length||arr[arr.length-1][1]!==val)arr.push([time,val]);}
- }
- signals=unique.sort((a,b)=>{
-   const ia=PREFERRED.indexOf(a.name),ib=PREFERRED.indexOf(b.name);
-   return (ia<0?1000:ia)-(ib<0?1000:ib);
+ if(!all.length)throw new Error("No signals found in the testbench scope of this VCD");
+ signals=all.sort((a,b)=>{
+  const ia=PREFERRED.indexOf(a.name),ib=PREFERRED.indexOf(b.name);
+  return (ia<0?1000:ia)-(ib<0?1000:ib);
  });
- signals.forEach((v,i)=>{v.shown=i<Math.min(18,signals.length);v.color=colors[i%colors.length];if(v.name==="op"||v.name==="sel")v.format="bin";});
- byName=new Map(signals.map(s=>[s.name,s]));
- if(!signals.length)throw new Error("No VCD signals found");
+ signals.forEach((v,i)=>{v.shown=i<Math.min(16,signals.length);v.color=colors[i%colors.length];if(v.name==="op"||v.name==="sel")v.format="bin";});
+ byName=new Map(signals.map(v=>[v.name,v]));
  maxT=Math.max(time,1);scaleNs=unit;viewStart=0;viewSpan=Math.min(maxT,160);selected=0;loaded=true;
 }
 function firstAt(arr,t){let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid][0]<=t)lo=mid+1;else hi=mid;}return lo-1;}
@@ -148,7 +145,16 @@ function redraw(){
    const y=top+i*rowH,mid=y+rowH*.52;ctx.fillStyle=i%2?"#0d1a2b":"#102035";ctx.fillRect(0,y,width,rowH);
    ctx.fillStyle=s.color;ctx.font="12px ui-monospace, monospace";ctx.fillText(s.name,12,y+20);
    ctx.strokeStyle="#263b56";ctx.beginPath();ctx.moveTo(left,y+rowH-.5);ctx.lineTo(width,y+rowH-.5);ctx.stroke();
-   const arr=s.events;let idx=Math.max(0,firstAt(arr,viewStart));const drawSeg=(start,end,value)=>{
+   const arr=s.events;let idx=Math.max(0,firstAt(arr,viewStart));
+   const endIdx=firstAt(arr,stop);
+   if(endIdx-idx>Math.max(1800,w*2)){
+    // Avoid drawing thousands of overlapping transitions when fully zoomed out.
+    ctx.fillStyle=s.color;ctx.globalAlpha=.1;ctx.fillRect(left,y+9,w,rowH-18);ctx.globalAlpha=1;
+    ctx.strokeStyle=s.color;ctx.lineWidth=1;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(left,mid);ctx.lineTo(width-right,mid);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=s.color;ctx.font="11px system-ui";ctx.fillText("Dense transitions — zoom in for individual edges",left+12,y+22);
+    return;
+   }
+   const drawSeg=(start,end,value)=>{
      const x1=Math.max(left,xAt(start)),x2=Math.min(width-right,xAt(end));
      if(x2<=x1)return;
      const binary=s.size===1;
@@ -185,7 +191,9 @@ function signalControls(){
  }
 }
 function clamp(){viewSpan=Math.max(.1,Math.min(maxT,viewSpan));viewStart=Math.min(Math.max(0,viewStart),Math.max(0,maxT-viewSpan));selected=Math.max(0,Math.min(maxT,selected));}
-function zoom(factor){const center=selected>=viewStart&&selected<=viewStart+viewSpan?selected:viewStart+viewSpan/2;viewSpan*=factor;viewStart=center-viewSpan/2;clamp();redraw();}
+let frameRequested=false;
+function scheduleDraw(){if(frameRequested)return;frameRequested=true;requestAnimationFrame(()=>{frameRequested=false;if(loaded)redraw();});}
+function zoom(factor){const center=selected>=viewStart&&selected<=viewStart+viewSpan?selected:viewStart+viewSpan/2;viewSpan*=factor;viewStart=center-viewSpan/2;clamp();scheduleDraw();}
 function cursorAt(x){const left=185,w=canvas.clientWidth-left-18;selected=viewStart+(x-left)/w*viewSpan;clamp();redraw();detail();}
 // Keep pointer capture stable while redrawing: don't reset canvas dimensions on every frame.
 canvas.addEventListener("pointerdown",e=>{
@@ -202,7 +210,7 @@ canvas.addEventListener("pointermove",e=>{
  if(Math.abs(delta)>3)drag.moved=true;
  if(drag.moved){
   viewStart=drag.start-delta/Math.max(1,canvas.clientWidth-203)*viewSpan;
-  clamp();redraw();
+  clamp();scheduleDraw();
  }
 });
 function finishDrag(e){
@@ -213,16 +221,16 @@ function finishDrag(e){
 }
 canvas.addEventListener("pointerup",finishDrag);
 canvas.addEventListener("pointercancel",()=>{drag=null;$("canvasWrap").classList.remove("dragging");});
-canvas.addEventListener("wheel",e=>{if(!loaded)return;if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY>0?1.25:.8);}else if(e.shiftKey){e.preventDefault();viewStart+=e.deltaY/800*viewSpan;clamp();redraw();}},{passive:false});
+canvas.addEventListener("wheel",e=>{if(!loaded)return;if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY>0?1.25:.8);}else if(e.shiftKey){e.preventDefault();viewStart+=e.deltaY/800*viewSpan;clamp();scheduleDraw();}},{passive:false});
 $("zoomIn").onclick=()=>{if(loaded)zoom(.5)};$("zoomOut").onclick=()=>{if(loaded)zoom(2)};
-$("full").onclick=()=>{if(loaded){viewStart=0;viewSpan=maxT;clamp();redraw();}};
-function pan(fraction){if(!loaded)return;viewStart+=viewSpan*fraction;clamp();redraw();}
+$("full").onclick=()=>{if(loaded){viewStart=0;viewSpan=maxT;clamp();scheduleDraw();}};
+function pan(fraction){if(!loaded)return;viewStart+=viewSpan*fraction;clamp();scheduleDraw();}
 $("panLeft").onclick=()=>pan(-.8);$("panRight").onclick=()=>pan(.8);
-$("timeline").addEventListener("input",e=>{if(!loaded)return;const maxStart=Math.max(0,maxT-viewSpan);viewStart=maxStart*Number(e.target.value)/1000;clamp();redraw();});
+$("timeline").addEventListener("input",e=>{if(!loaded)return;const maxStart=Math.max(0,maxT-viewSpan);viewStart=maxStart*Number(e.target.value)/1000;clamp();scheduleDraw();});
 function advance(d){if(!loaded)return;selected=Math.min(maxT,Math.max(0,Math.round(selected/10)*10+d));if(selected<viewStart||selected>viewStart+viewSpan){viewStart=selected-viewSpan*.2;clamp();}redraw();detail();}
 $("prev").onclick=()=>advance(-10);$("next").onclick=()=>advance(10);
 $("go").onclick=()=>{if(!loaded)return;const t=Number($("jump").value);if(!Number.isFinite(t))return;selected=Math.max(0,Math.min(maxT,t));viewStart=selected-viewSpan*.2;clamp();redraw();detail();};
-async function loadText(data,source){try{parseVCD(data);signalControls();clamp();redraw();detail();$("source").textContent="Source: "+source;$("count").textContent=signals.length+" signals";$("duration").textContent="Duration: "+tLabel(maxT);setStatus("VCD loaded");}catch(err){loaded=false;setStatus(err.message,true);}}
+async function loadText(data,source){try{loaded=false;await parseVCD(data);signalControls();clamp();redraw();detail();$("source").textContent="Source: "+source;$("count").textContent=signals.length+" signals";$("duration").textContent="Duration: "+tLabel(maxT);setStatus("VCD loaded");}catch(err){loaded=false;setStatus(err.message,true);}}
 function selectedProject(){return projects.find(p=>p.path===$("projectSelect").value)||projects[0];}
 function populateProjects(){
  const sel=$("projectSelect"),current=sel.value||PROJECT14;sel.replaceChildren();
@@ -231,7 +239,7 @@ function populateProjects(){
 }
 async function discover(){
  try{
-  const response=await fetch("https://api.github.com/repos/"+REPO+"/git/trees/main?recursive=1",{cache:"no-store"});
+  const response=await fetch("https://api.github.com/repos/"+REPO+"/git/trees/main?recursive=1");
   if(!response.ok)throw Error("repository API "+response.status);
   const j=await response.json();
   const wave=j.tree.filter(f=>f.type==="blob"&&/^50_RTL_Designs\/[^/]+\/[^/]+\.vcd$/i.test(f.path)).map(f=>{
@@ -247,7 +255,7 @@ async function loadProject(){
  $("projectSourceLink").href="https://github.com/"+REPO+"/tree/main/"+p.path.slice(0,p.path.lastIndexOf("/"));
  try{
   const url=p.path===PROJECT14?"./alu.vcd":"https://raw.githubusercontent.com/"+REPO+"/main/"+p.path;
-  const response=await fetch(url,{cache:"no-store"});
+  const response=await fetch(url);
   if(!response.ok)throw Error("HTTP "+response.status);
   await loadText(await response.text(),p.title);
  }catch(e){setStatus("Unable to load VCD ("+e.message+"). You can open a local .vcd instead.",true);}
@@ -255,7 +263,7 @@ async function loadProject(){
 $("load").onclick=loadProject;
 $("projectSelect").addEventListener("change",loadProject);
 $("file").onchange=async e=>{const f=e.target.files[0];if(f)await loadText(await f.text(),f.name);};
-new ResizeObserver(()=>{if(loaded)redraw();}).observe($("canvasWrap"));
+new ResizeObserver(()=>{if(loaded)scheduleDraw();}).observe($("canvasWrap"));
 discover().then(loadProject);
 </script>
 </body>
