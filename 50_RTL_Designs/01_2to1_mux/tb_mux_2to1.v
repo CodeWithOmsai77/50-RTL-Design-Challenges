@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module tb_mux_2to1;
 reg A, B, S;
 wire Y;
