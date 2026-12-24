@@ -119,6 +119,14 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 
 Each project folder contains its RTL, testbench, README, and relevant simulation evidence.
 
+## Interactive Waveform Viewer
+
+**[Open the shared RTL waveform viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)**
+
+Browse waveforms for projects that include a committed `.vcd` file, adjust signals, zoom and slide through timing, and compare actual with expected traces when available. The project selector discovers new VCDs without needing a separate viewer for each challenge.
+
+[How to add waveforms for new projects](./docs/waveform-viewer/README.md) — add a `.vcd` to the project folder; `.gtkw` is optional for desktop GTKWave and is not waveform data.
+
 ## Verification Criteria
 
 Before marking a challenge complete, check that:
