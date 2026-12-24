@@ -1,5 +1,7 @@
 # Project 06 — 2-to-4 Decoder with Active-High Enable
 
+**[View Interactive Waveform — Project 06](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=06)**
+
 ## Overview
 
 This project implements a combinational 2-to-4 decoder with an active-high enable input.
