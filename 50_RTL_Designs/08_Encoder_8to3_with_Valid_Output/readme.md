@@ -1,5 +1,7 @@
 # 8-to-3 Priority Encoder with Valid Output
 
+**[View Interactive Waveform — Project 08](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=08)**
+
 A Verilog implementation of an **8-to-3 Priority Encoder** with a **valid output flag (`valid`)**. It encodes the highest-priority active input line into a 3-bit binary output and asserts a valid signal whenever at least one input is active.
 
 ## Overview
