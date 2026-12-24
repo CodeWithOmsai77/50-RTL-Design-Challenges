@@ -10,6 +10,16 @@
   <img src="https://img.shields.io/badge/Focus-RTL%20Design%20%26%20Verification-7C3AED?style=flat-square" alt="RTL design and verification" />
 </p>
 
+## Interactive Waveform Viewer
+
+**[Open the shared RTL waveform viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)**
+
+Browse waveforms for projects that include a committed `.vcd` file, adjust signals, zoom and slide through timing, and compare actual with expected traces when available. The project selector discovers new VCDs without needing a separate viewer for each challenge.
+
+[How to add waveforms for new projects](./docs/waveform-viewer/README.md) — add a `.vcd` to the project folder; `.gtkw` is optional for desktop GTKWave and is not waveform data.
+
+---
+
 A structured, hands-on journey through **50 RTL design challenges**, progressing from beginner-level combinational logic to advanced sequential systems and integrated hardware blocks.
 
 The repository documents the process of translating hardware specifications into synthesizable Verilog-2001, developing independent testbenches, running simulations, inspecting waveforms, debugging failures, and recording verification evidence.
@@ -118,14 +128,6 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 ```
 
 Each project folder contains its RTL, testbench, README, and relevant simulation evidence.
-
-## Interactive Waveform Viewer
-
-**[Open the shared RTL waveform viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)**
-
-Browse waveforms for projects that include a committed `.vcd` file, adjust signals, zoom and slide through timing, and compare actual with expected traces when available. The project selector discovers new VCDs without needing a separate viewer for each challenge.
-
-[How to add waveforms for new projects](./docs/waveform-viewer/README.md) — add a `.vcd` to the project folder; `.gtkw` is optional for desktop GTKWave and is not waveform data.
 
 ## Verification Criteria
 
