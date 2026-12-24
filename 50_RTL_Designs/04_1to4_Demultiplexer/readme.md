@@ -1,5 +1,7 @@
 # 1-to-4 Demultiplexer
 
+**[View Interactive Waveform — Project 04](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=04)**
+
 A Verilog-2001 combinational RTL implementation of a 1-to-4 demultiplexer. The circuit routes input `I` to exactly one output of `Y[3:0]`, selected by `Sel[1:0]`. When `I = 0`, all outputs remain low.
 
 ## Truth Table
