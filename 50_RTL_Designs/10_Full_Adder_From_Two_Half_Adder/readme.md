@@ -1,5 +1,7 @@
 # Full Adder Using Two Half Adders
 
+**[View Interactive Waveform — Project 10](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=10)**
+
 A Verilog implementation of a **1-bit Full Adder** built structurally using **two Half Adder** instances and an **OR** gate. It computes the arithmetic sum and carry-out of three single-bit binary inputs (`a`, `b`, and `cin`).
 
 ## Overview
