@@ -1,5 +1,7 @@
 # 8-Bit Even Parity Generator and Checker
 
+**[View Interactive Waveform — Project 02](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=02)**
+
 A Verilog-2001 RTL implementation of a combinational **8-bit even parity generator** and **9-bit parity checker**. The design demonstrates parity generation and error detection for digital data transmission.
 
 ## Overview
