@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project 14 | Interactive ALU Waveform</title>
+<title>RTL Interactive Waveform Viewer | 50 RTL Design Challenges</title>
 <style>
 :root{color-scheme:dark;--bg:#09111f;--panel:#111f32;--edge:#253750;--text:#edf4ff;--muted:#9bb0ce;--accent:#65d6f5;--good:#69e3b0;--bad:#ff808d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
@@ -33,10 +33,11 @@ canvas{display:block;width:100%;min-width:650px;height:450px}
 </head>
 <body>
 <div class="shell">
-<header><div><div class="eyebrow">50 RTL Design Challenges / Project 14</div><h1>Interactive 4-bit ALU waveform</h1><p class="sub">Explore the actual Icarus Verilog VCD: 2,048 exhaustive input combinations, eight opcodes and live expected-versus-actual flags.</p></div><a class="pill" href="https://github.com/CodeWithOmsai77/50-RTL-Design-Challenges/tree/main/50_RTL_Designs/14_4Bit_Combinational_ALU">Project source on GitHub</a></header>
+<header><div><div class="eyebrow">50 RTL Design Challenges / Verification Laboratory</div><h1>Interactive RTL Waveform Viewer</h1><p class="sub">Explore real VCD waveforms for any project in this repository. Select a project, drag the timeline, inspect bus values and compare actual versus expected signals when available.</p></div><a class="pill" id="projectSourceLink" href="https://github.com/CodeWithOmsai77/50-RTL-Design-Challenges/tree/main/50_RTL_Designs/14_4Bit_Combinational_ALU">Project source on GitHub</a></header>
 <div class="panel">
  <div class="tools">
-  <button id="load" class="primary">Load repository VCD</button>
+  <label>Project <select id="projectSelect" aria-label="Select project waveform"><option value="14">14 — 4Bit Combinational ALU</option></select></label>
+  <button id="load" class="primary">Load project waveform</button>
   <label>Or open local VCD <input id="file" type="file" accept=".vcd,text/plain"></label>
   <span id="status" class="status">Loading...</span>
  </div>
@@ -58,42 +59,75 @@ canvas{display:block;width:100%;min-width:650px;height:450px}
 <div class="hint" id="cursorInfo">Select a point on the waveform to inspect exact values. All data comes from the original VCD.</div>
 </div>
 <div class="layout">
- <section class="panel"><h2>Displayed signals</h2><div id="signalList" class="signalList"></div><p class="note">Signals follow your saved GTKWave session. Format controls change bus labels, not the VCD data.</p></section>
- <section class="panel"><h2>Values at cursor</h2><div id="match" class="pill" style="display:inline-block;margin-bottom:12px">—</div><div id="values" class="vals"></div><p class="note">These comparisons inspect result, Cout, zero and neg at the chosen simulation time.</p></section>
+ <section class="panel"><h2>Displayed signals</h2><div id="signalList" class="signalList"></div><p class="note">Signals are automatically discovered from the VCD. A .gtkw file alone does not contain signal waveforms. Format controls change labels, not the data.</p></section>
+ <section class="panel"><h2>Values at cursor</h2><div id="match" class="pill" style="display:inline-block;margin-bottom:12px">—</div><div id="values" class="vals"></div><p class="note">Expected-versus-actual comparisons are displayed only for signal pairs that exist in the loaded VCD. A matching trace is not a substitute for independent verification.</p></section>
 </div>
-<footer>Static viewer. No external services, uploads, accounts, simulation backend or tracking. VCD parsing and drawing run entirely in your browser. GTKWave's .gtkw file is not executed here.</footer>
+<footer>Static viewer. The public GitHub repository API is used to discover project VCDs, and waveform rendering happens locally in your browser. You may also load a local VCD without uploading it. A .gtkw file saves GTKWave presentation only; waveform data requires a .vcd.</footer>
 </div>
 <script>
 "use strict";
-const VCD="./alu.vcd";
-const ORDER=["A","B","op","result","expected_result","Cout","expected_cout","zero","expected_zero","neg","expected_neg"];
+const REPO="CodeWithOmsai77/50-RTL-Design-Challenges";
+const PROJECT14="50_RTL_Designs/14_4Bit_Combinational_ALU/alu.vcd";
+const PREFERRED=["clk","clock","rst","reset","en","enable","A","B","a","b","op","sel","result","expected_result","Cout","cout","expected_cout","zero","expected_zero","neg","expected_neg","Y","y","out","expected"];
 const colors=["#ffca75","#c19bff","#8de4fb","#69e3b0","#b1f0cb","#ffa6c3","#ffcbd9","#e2c07d","#eaddaa","#e5a7ff","#bba4ff"];
 const $=id=>document.getElementById(id);
 let signals=[],byName=new Map(),maxT=1,scaleNs=0.001,viewStart=0,viewSpan=200,selected=0,drag=null,loaded=false;
+let projects=[{path:PROJECT14,title:"14 — 4Bit Combinational ALU"}];
 function parseVCD(data){
-  const rows=data.split(/\r?\n/),ids=new Map(),scopes=[],events=new Map();let time=0,unit=0.001;
-  for(const raw of rows){
-    const s=raw.trim();if(!s)continue;
-    if(s.startsWith("$timescale")){const q=s.match(/(\d+)\s*(fs|ps|ns|us|ms|s)/);if(q){let f={fs:1e-6,ps:1e-3,ns:1,us:1e3,ms:1e6,s:1e9};unit=Number(q[1])*f[q[2]];}continue;}
-    if(s.startsWith("$scope")){const q=s.split(/\s+/);scopes.push(q[2]);continue;}
-    if(s.startsWith("$upscope")){scopes.pop();continue;}
-    if(s.startsWith("$var")){
-      const m=s.match(/^\$var\s+\S+\s+(\d+)\s+(\S+)\s+(\S+)(?:\s+(\[[^\]]+\]))?\s+\$end$/);
-      if(m&&scopes.join(".")==="tb_alu"){
-        const entry={name:m[3],size:Number(m[1]),id:m[2],events:[],shown:ORDER.includes(m[3]),format:m[3]==="op"?"bin":(Number(m[1])>1?"hex":"bin"),color:colors[ORDER.indexOf(m[3])]||"#aabbcc"};
-        ids.set(m[2],entry);events.set(m[2],entry.events);
-      }
-      continue;
+ const units={fs:1e-6,ps:1e-3,ns:1,us:1e3,ms:1e6,s:1e9};
+ const ts=data.match(/\$timescale\s+(\d+)\s*(fs|ps|ns|us|ms|s)\s+\$end/i);
+ const unit=ts?Number(ts[1])*units[ts[2].toLowerCase()]:.001;
+ const lines=data.split(/\r?\n/);
+ const scopes=[],all=[],ids=new Map();let time=0,head=true;
+ for(const raw of lines){
+  const x=raw.trim();if(!x)continue;
+  if(head){
+   if(x.startsWith("$scope")){const p=x.split(/\s+/);scopes.push(p[2]);}
+   else if(x.startsWith("$upscope"))scopes.pop();
+   else if(x.startsWith("$var")){
+    const p=x.split(/\s+/);
+    if(p.length>=6){
+     const size=Number(p[2]),id=p[3],name=p[4];
+     if(Number.isFinite(size)&&size>0){
+      const signal={name,scope:scopes.join("."),size,id,events:[],shown:false,format:(size>1?"hex":"bin"),color:"#aabbcc"};
+      all.push(signal);
+     }
     }
-    if(s.charAt(0)==="#"){time=Number(s.slice(1))*unit;continue;}
-    let id=null,val=null;
-    if(/^[01xXzZ]/.test(s)&&s.length>=2){id=s.slice(1);val=s[0].toLowerCase();}
-    else if(/^[bB][01xXzZ]+\s+\S+$/.test(s)){const z=s.split(/\s+/);id=z[1];val=z[0].slice(1).toLowerCase();}
-    if(id&&events.has(id)){const arr=events.get(id);if(!arr.length||arr[arr.length-1][1]!==val)arr.push([time,val]);}
+   }
+   else if(x.startsWith("$enddefinitions")){head=false;}
+   continue;
   }
-  signals=ORDER.map(n=>Array.from(ids.values()).find(s=>s.name===n)).filter(Boolean);
-  byName=new Map(signals.map(s=>[s.name,s])); maxT=Math.max(time,1);scaleNs=unit; viewStart=0;viewSpan=Math.min(maxT,160);selected=0;loaded=true;
-  if(signals.length<ORDER.length)throw new Error("Expected ALU signals missing from the VCD");
+  if(x[0]==="#"){time=Number(x.slice(1))*unit;continue;}
+  let id,val;
+  if(/^[01xXzZ]/.test(x)&&x.length>=2){id=x.slice(1);val=x[0].toLowerCase();}
+  else if(/^[bB][01xXzZ]+\s+\S+$/.test(x)){const parts=x.split(/\s+/);id=parts[1];val=parts[0].slice(1).toLowerCase();}
+  if(id&&ids.has(id)){const arr=ids.get(id);if(!arr.length||arr[arr.length-1][1]!==val)arr.push([time,val]);}
+ }
+ // Prioritize testbench root signals, but allow any module hierarchy.
+ const roots=all.filter(v=>v.scope.split(".").length===1);
+ const selectedScope=roots.find(v=>/^tb/i.test(v.scope))?.scope||roots[0]?.scope||all[0]?.scope;
+ let unique=all.filter(v=>v.scope===selectedScope);
+ if(!unique.length)unique=all;
+ const seen=new Set();unique=unique.filter(v=>{if(seen.has(v.name))return false;seen.add(v.name);return true;});
+ // Reparse value changes after identifying the root signals: no assumption about VCD modules.
+ ids.clear();for(const v of unique)ids.set(v.id,v.events);
+ time=0;
+ for(const raw of lines){
+  const x=raw.trim();if(!x)continue;
+  if(x[0]==="#"){time=Number(x.slice(1))*unit;continue;}
+  let id,val;
+  if(/^[01xXzZ]/.test(x)&&x.length>=2){id=x.slice(1);val=x[0].toLowerCase();}
+  else if(/^[bB][01xXzZ]+\s+\S+$/.test(x)){const p=x.split(/\s+/);id=p[1];val=p[0].slice(1).toLowerCase();}
+  if(id&&ids.has(id)){const arr=ids.get(id);if(!arr.length||arr[arr.length-1][1]!==val)arr.push([time,val]);}
+ }
+ signals=unique.sort((a,b)=>{
+   const ia=PREFERRED.indexOf(a.name),ib=PREFERRED.indexOf(b.name);
+   return (ia<0?1000:ia)-(ib<0?1000:ib);
+ });
+ signals.forEach((v,i)=>{v.shown=i<Math.min(18,signals.length);v.color=colors[i%colors.length];if(v.name==="op"||v.name==="sel")v.format="bin";});
+ byName=new Map(signals.map(s=>[s.name,s]));
+ if(!signals.length)throw new Error("No VCD signals found");
+ maxT=Math.max(time,1);scaleNs=unit;viewStart=0;viewSpan=Math.min(maxT,160);selected=0;loaded=true;
 }
 function firstAt(arr,t){let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid][0]<=t)lo=mid+1;else hi=mid;}return lo-1;}
 function rawAt(s,t){if(!s)return "x";const i=firstAt(s.events,t);return i<0?"x":s.events[i][1];}
@@ -128,13 +162,20 @@ function redraw(){
  const cx=xAt(selected);if(cx>=left&&cx<=width-right){ctx.strokeStyle="#fff1a5";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,top-12);ctx.lineTo(cx,height);ctx.stroke();ctx.fillStyle="#fff1a5";ctx.fillText(tLabel(selected),Math.min(cx+7,width-110),height-4);}
  $("window").textContent=tLabel(viewStart)+" — "+tLabel(Math.min(maxT,stop))+" / "+tLabel(maxT);
  const maxStart=Math.max(0,maxT-viewSpan);$("timeline").disabled=maxStart<=0;$("timeline").value=maxStart>0?String(Math.round(viewStart/maxStart*1000)):"0";
- $("cursorInfo").textContent="Cursor "+tLabel(selected)+" · Click/drag for navigation · +/− to zoom · ←/→ to move one 10 ns test case";
+ $("cursorInfo").textContent="Cursor "+tLabel(selected)+" · Click to inspect · Drag/slide through time · zoom to inspect signal edges";
 }
 function detail(){
  $("values").replaceChildren();
  for(const s of signals){const el=document.createElement("div");el.className="val";const a=document.createElement("span"),b=document.createElement("code");a.textContent=s.name;b.textContent=fmt(s,rawAt(s,selected));el.append(a,b);$("values").append(el);}
- const pairs=[["result","expected_result"],["Cout","expected_cout"],["zero","expected_zero"],["neg","expected_neg"]],match=pairs.every(([a,b])=>{const x=byName.get(a),y=byName.get(b);return bits(x,rawAt(x,selected))===bits(y,rawAt(y,selected));});
- const el=$("match");el.textContent=match?"All four outputs match":"Mismatch or unsettled output";el.className="pill "+(match?"good":"bad");
+ const pairs=signals.filter(s=>/^expected_/i.test(s.name)).map(s=>{
+  const actual=s.name.replace(/^expected_/i,"");
+  const match=signals.find(v=>v.name.toLowerCase()===actual.toLowerCase());
+  return match?[match,s]:null;
+ }).filter(Boolean);
+ const same=pairs.every(([a,b])=>bits(a,rawAt(a,selected))===bits(b,rawAt(b,selected)));
+ const el=$("match");
+ el.textContent=!pairs.length?"No reference signals in this VCD":same?(pairs.length+" expected signals match"):"Mismatch or unsettled output";
+ el.className="pill "+(!pairs.length?"":same?"good":"bad");
 }
 function signalControls(){
  $("signalList").replaceChildren();
@@ -181,11 +222,41 @@ $("timeline").addEventListener("input",e=>{if(!loaded)return;const maxStart=Math
 function advance(d){if(!loaded)return;selected=Math.min(maxT,Math.max(0,Math.round(selected/10)*10+d));if(selected<viewStart||selected>viewStart+viewSpan){viewStart=selected-viewSpan*.2;clamp();}redraw();detail();}
 $("prev").onclick=()=>advance(-10);$("next").onclick=()=>advance(10);
 $("go").onclick=()=>{if(!loaded)return;const t=Number($("jump").value);if(!Number.isFinite(t))return;selected=Math.max(0,Math.min(maxT,t));viewStart=selected-viewSpan*.2;clamp();redraw();detail();};
-async function loadText(data,source){try{parseVCD(data);signalControls();clamp();redraw();detail();$("source").textContent="Source: "+source;$("count").textContent="2,048 test cases";$("duration").textContent="Duration: "+tLabel(maxT);setStatus("VCD loaded");}catch(err){setStatus(err.message,true);}}
-$("load").onclick=async()=>{setStatus("Loading waveform...");try{const response=await fetch(VCD,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);await loadText(await response.text(),"Project 14 repository VCD");}catch(err){setStatus("Unable to load repository VCD ("+err.message+"). Open a local .vcd instead.",true);}};
+async function loadText(data,source){try{parseVCD(data);signalControls();clamp();redraw();detail();$("source").textContent="Source: "+source;$("count").textContent=signals.length+" signals";$("duration").textContent="Duration: "+tLabel(maxT);setStatus("VCD loaded");}catch(err){loaded=false;setStatus(err.message,true);}}
+function selectedProject(){return projects.find(p=>p.path===$("projectSelect").value)||projects[0];}
+function populateProjects(){
+ const sel=$("projectSelect"),current=sel.value||PROJECT14;sel.replaceChildren();
+ for(const p of projects){const opt=document.createElement("option");opt.value=p.path;opt.textContent=p.title;sel.append(opt);}
+ sel.value=projects.some(p=>p.path===current)?current:PROJECT14;
+}
+async function discover(){
+ try{
+  const response=await fetch("https://api.github.com/repos/"+REPO+"/git/trees/main?recursive=1",{cache:"no-store"});
+  if(!response.ok)throw Error("repository API "+response.status);
+  const j=await response.json();
+  const wave=j.tree.filter(f=>f.type==="blob"&&/^50_RTL_Designs\/[^/]+\/[^/]+\.vcd$/i.test(f.path)).map(f=>{
+   const folder=f.path.split("/")[1],m=folder.match(/^(\d+)_/);
+   return {path:f.path,title:folder.replaceAll("_"," ")+" · "+f.path.split("/").pop(),number:m?Number(m[1]):999};
+  }).sort((a,b)=>a.number-b.number);
+  if(wave.length)projects=wave;
+  populateProjects();
+ }catch(e){populateProjects();setStatus("Repository list unavailable; Project 14 remains accessible",true);}
+}
+async function loadProject(){
+ const p=selectedProject();setStatus("Loading waveform...");
+ $("projectSourceLink").href="https://github.com/"+REPO+"/tree/main/"+p.path.slice(0,p.path.lastIndexOf("/"));
+ try{
+  const url=p.path===PROJECT14?"./alu.vcd":"https://raw.githubusercontent.com/"+REPO+"/main/"+p.path;
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw Error("HTTP "+response.status);
+  await loadText(await response.text(),p.title);
+ }catch(e){setStatus("Unable to load VCD ("+e.message+"). You can open a local .vcd instead.",true);}
+}
+$("load").onclick=loadProject;
+$("projectSelect").addEventListener("change",loadProject);
 $("file").onchange=async e=>{const f=e.target.files[0];if(f)await loadText(await f.text(),f.name);};
 new ResizeObserver(()=>{if(loaded)redraw();}).observe($("canvasWrap"));
-$("load").click();
+discover().then(loadProject);
 </script>
 </body>
 </html>
