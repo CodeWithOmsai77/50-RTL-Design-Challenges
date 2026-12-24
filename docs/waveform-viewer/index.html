@@ -15,7 +15,7 @@ h1{font-size:clamp(21px,3vw,32px);margin:3px 0 8px;letter-spacing:-.03em}h2{font
 .tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 button,input,select{background:#182b43;border:1px solid #38516f;border-radius:8px;color:var(--text);font:inherit;padding:8px 11px}
 button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
-button.primary{background:#1d6478;border-color:#2b8ba5}input[type=number]{width:110px}input[type=file]{max-width:100%}input[type=range]{width:100%;accent-color:var(--accent);cursor:ew-resize}.timeline{margin-top:13px;display:grid;grid-template-columns:auto minmax(160px,1fr) auto;gap:12px;align-items:center;color:var(--muted);font-size:12px}
+button.primary{background:#1d6478;border-color:#2b8ba5}input[type=number]{width:110px}input[type=file]{max-width:100%}input[type=range]{width:100%;accent-color:var(--accent);cursor:ew-resize}.timeline{margin-top:13px;display:grid;grid-template-columns:auto minmax(160px,1fr) auto;gap:12px;align-items:center;color:var(--muted);font-size:12px}.waveform-timeline{margin:0;padding:15px 18px 16px;background:#11243c;border-top:1px solid #36516b;gap:18px}.waveform-timeline label{color:#cfe4f7;font-weight:650;white-space:nowrap}.waveform-timeline input[type=range]{height:24px;min-width:80px;accent-color:#65d6f5}.waveform-timeline input[type=range]::-webkit-slider-runnable-track{height:9px;background:#335678;border-radius:99px}.waveform-timeline input[type=range]::-webkit-slider-thumb{margin-top:-5px;width:19px;height:19px;background:#65d6f5;appearance:none;-webkit-appearance:none;border:2px solid #e7fbff;border-radius:50%;box-shadow:0 0 0 3px #173248}.waveform-timeline input[type=range]{appearance:none;-webkit-appearance:none}.waveform-timeline input[type=range]::-moz-range-track{height:9px;background:#335678;border-radius:99px}.waveform-timeline input[type=range]::-moz-range-thumb{width:18px;height:18px;background:#65d6f5;border:2px solid white;border-radius:50%}@media(max-width:700px){.waveform-timeline{grid-template-columns:1fr;gap:5px}.waveform-timeline span{display:none}}
 .meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
 .viewer{padding:0;overflow:hidden}.viewheading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
 #canvasWrap{overflow-x:auto;position:relative;background:#0a1626;touch-action:pan-y;cursor:grab}#canvasWrap.dragging{cursor:grabbing}canvas{touch-action:none}
@@ -49,11 +49,12 @@ canvas{display:block;width:100%;min-width:650px;height:450px}
  <label>Go to time (ns) <input id="jump" type="number" min="0" step="10" value="0"></label><button id="go">Go</button>
  <span class="pill" id="window">—</span>
 </div>
-<div class="timeline"><span>Start</span><input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="Slide through simulation timeline"><span>End</span></div>
+
 </div>
 <div class="panel viewer">
-<div class="viewheading"><h2 style="margin:0">Waveform traces</h2><span style="font-size:12px;color:var(--muted)">Click to place cursor · Drag left/right to slide · Use timeline bar or slide buttons</span></div>
+<div class="viewheading"><h2 style="margin:0">Waveform traces</h2><span style="font-size:12px;color:var(--muted)">Click for cursor · Drag the slider directly below to move through time</span></div>
 <div id="canvasWrap"><canvas id="waves" role="img" aria-label="Interactive digital waveform plot"></canvas></div>
+<div class="timeline waveform-timeline"><label for="timeline">◀ Slide waveform</label><input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="Drag to slide horizontally through the waveform"><span>End ▶</span></div>
 <div class="hint" id="cursorInfo">Select a point on the waveform to inspect exact values. All data comes from the original VCD.</div>
 </div>
 <div class="layout">
