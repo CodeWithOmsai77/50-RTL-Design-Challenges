@@ -15,10 +15,10 @@ h1{font-size:clamp(21px,3vw,32px);margin:3px 0 8px;letter-spacing:-.03em}h2{font
 .tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 button,input,select{background:#182b43;border:1px solid #38516f;border-radius:8px;color:var(--text);font:inherit;padding:8px 11px}
 button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
-button.primary{background:#1d6478;border-color:#2b8ba5}input[type=number]{width:110px}input[type=file]{max-width:100%}
+button.primary{background:#1d6478;border-color:#2b8ba5}input[type=number]{width:110px}input[type=file]{max-width:100%}input[type=range]{width:100%;accent-color:var(--accent);cursor:ew-resize}.timeline{margin-top:13px;display:grid;grid-template-columns:auto minmax(160px,1fr) auto;gap:12px;align-items:center;color:var(--muted);font-size:12px}
 .meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
 .viewer{padding:0;overflow:hidden}.viewheading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
-#canvasWrap{overflow-x:auto;position:relative;background:#0a1626;touch-action:pan-y;cursor:crosshair}
+#canvasWrap{overflow-x:auto;position:relative;background:#0a1626;touch-action:pan-y;cursor:grab}#canvasWrap.dragging{cursor:grabbing}canvas{touch-action:none}
 canvas{display:block;width:100%;min-width:650px;height:450px}
 .hint{font-size:12px;color:var(--muted);padding:10px 17px;border-top:1px solid var(--edge)}
 .layout{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
@@ -44,14 +44,15 @@ canvas{display:block;width:100%;min-width:650px;height:450px}
 </div>
 <div class="panel">
 <div class="tools">
- <button id="zoomIn">+ Zoom in</button><button id="zoomOut">− Zoom out</button><button id="full">Fit all</button>
+ <button id="zoomIn">+ Zoom in</button><button id="zoomOut">− Zoom out</button><button id="full">Fit all</button><button id="panLeft">← Slide left</button><button id="panRight">Slide right →</button>
  <button id="prev">← 1 testcase</button><button id="next">1 testcase →</button>
  <label>Go to time (ns) <input id="jump" type="number" min="0" step="10" value="0"></label><button id="go">Go</button>
  <span class="pill" id="window">—</span>
 </div>
+<div class="timeline"><span>Start</span><input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="Slide through simulation timeline"><span>End</span></div>
 </div>
 <div class="panel viewer">
-<div class="viewheading"><h2 style="margin:0">Waveform traces</h2><span style="font-size:12px;color:var(--muted)">Click for cursor · Drag horizontally to pan · Scroll to see signals</span></div>
+<div class="viewheading"><h2 style="margin:0">Waveform traces</h2><span style="font-size:12px;color:var(--muted)">Click to place cursor · Drag left/right to slide · Use timeline bar or slide buttons</span></div>
 <div id="canvasWrap"><canvas id="waves" role="img" aria-label="Interactive digital waveform plot"></canvas></div>
 <div class="hint" id="cursorInfo">Select a point on the waveform to inspect exact values. All data comes from the original VCD.</div>
 </div>
@@ -102,7 +103,7 @@ const canvas=$("waves"),ctx=canvas.getContext("2d");
 function setStatus(msg,error){$("status").textContent=msg;$("status").className="status "+(error?"bad":"good");}
 function redraw(){
  const shown=signals.filter(s=>s.shown);const width=Math.max(650,$("canvasWrap").clientWidth),rowH=34,top=42,bottom=20,height=Math.max(260,top+shown.length*rowH+bottom);
- const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+ const dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(width*dpr))canvas.width=Math.round(width*dpr);if(canvas.height!==Math.round(height*dpr))canvas.height=Math.round(height*dpr);canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.fillStyle="#0a1626";ctx.fillRect(0,0,width,height);
  const left=185,right=18,w=width-left-right,xAt=t=>left+(t-viewStart)/viewSpan*w,tAt=x=>viewStart+(x-left)/w*viewSpan,stop=viewStart+viewSpan;
  ctx.fillStyle="#d7e8fc";ctx.font="12px system-ui";ctx.fillText("SIGNAL",14,25);ctx.fillText("TIME (ns)",left+8,15);
@@ -125,6 +126,7 @@ function redraw(){
  });
  const cx=xAt(selected);if(cx>=left&&cx<=width-right){ctx.strokeStyle="#fff1a5";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,top-12);ctx.lineTo(cx,height);ctx.stroke();ctx.fillStyle="#fff1a5";ctx.fillText(tLabel(selected),Math.min(cx+7,width-110),height-4);}
  $("window").textContent=tLabel(viewStart)+" — "+tLabel(Math.min(maxT,stop))+" / "+tLabel(maxT);
+ const maxStart=Math.max(0,maxT-viewSpan);$("timeline").disabled=maxStart<=0;$("timeline").value=maxStart>0?String(Math.round(viewStart/maxStart*1000)):"0";
  $("cursorInfo").textContent="Cursor "+tLabel(selected)+" · Click/drag for navigation · +/− to zoom · ←/→ to move one 10 ns test case";
 }
 function detail(){
@@ -143,12 +145,38 @@ function signalControls(){
 function clamp(){viewSpan=Math.max(.1,Math.min(maxT,viewSpan));viewStart=Math.min(Math.max(0,viewStart),Math.max(0,maxT-viewSpan));selected=Math.max(0,Math.min(maxT,selected));}
 function zoom(factor){const center=selected>=viewStart&&selected<=viewStart+viewSpan?selected:viewStart+viewSpan/2;viewSpan*=factor;viewStart=center-viewSpan/2;clamp();redraw();}
 function cursorAt(x){const left=185,w=canvas.clientWidth-left-18;selected=viewStart+(x-left)/w*viewSpan;clamp();redraw();detail();}
-canvas.addEventListener("pointerdown",e=>{if(!loaded)return;canvas.setPointerCapture(e.pointerId);drag={x:e.offsetX,start:viewStart,moved:false};cursorAt(e.offsetX);});
-canvas.addEventListener("pointermove",e=>{if(!drag||!loaded)return;const delta=e.offsetX-drag.x;if(Math.abs(delta)>4)drag.moved=true;if(drag.moved){viewStart=drag.start-delta/(canvas.clientWidth-203)*viewSpan;clamp();redraw();}});
-canvas.addEventListener("pointerup",()=>{drag=null;});canvas.addEventListener("pointercancel",()=>{drag=null;});
+// Keep pointer capture stable while redrawing: don't reset canvas dimensions on every frame.
+canvas.addEventListener("pointerdown",e=>{
+ if(!loaded)return;
+ e.preventDefault();
+ const x=e.clientX-canvas.getBoundingClientRect().left;
+ drag={x:e.clientX,start:viewStart,moved:false,cursorX:x};
+ canvas.setPointerCapture(e.pointerId);
+ $("canvasWrap").classList.add("dragging");
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!drag||!loaded)return;
+ const delta=e.clientX-drag.x;
+ if(Math.abs(delta)>3)drag.moved=true;
+ if(drag.moved){
+  viewStart=drag.start-delta/Math.max(1,canvas.clientWidth-203)*viewSpan;
+  clamp();redraw();
+ }
+});
+function finishDrag(e){
+ if(!drag)return;
+ const click=!drag.moved,x=e.clientX-canvas.getBoundingClientRect().left;
+ drag=null;$("canvasWrap").classList.remove("dragging");
+ if(click)cursorAt(x);
+}
+canvas.addEventListener("pointerup",finishDrag);
+canvas.addEventListener("pointercancel",()=>{drag=null;$("canvasWrap").classList.remove("dragging");});
 canvas.addEventListener("wheel",e=>{if(!loaded)return;if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY>0?1.25:.8);}else if(e.shiftKey){e.preventDefault();viewStart+=e.deltaY/800*viewSpan;clamp();redraw();}},{passive:false});
 $("zoomIn").onclick=()=>{if(loaded)zoom(.5)};$("zoomOut").onclick=()=>{if(loaded)zoom(2)};
 $("full").onclick=()=>{if(loaded){viewStart=0;viewSpan=maxT;clamp();redraw();}};
+function pan(fraction){if(!loaded)return;viewStart+=viewSpan*fraction;clamp();redraw();}
+$("panLeft").onclick=()=>pan(-.8);$("panRight").onclick=()=>pan(.8);
+$("timeline").addEventListener("input",e=>{if(!loaded)return;const maxStart=Math.max(0,maxT-viewSpan);viewStart=maxStart*Number(e.target.value)/1000;clamp();redraw();});
 function advance(d){if(!loaded)return;selected=Math.min(maxT,Math.max(0,Math.round(selected/10)*10+d));if(selected<viewStart||selected>viewStart+viewSpan){viewStart=selected-viewSpan*.2;clamp();}redraw();detail();}
 $("prev").onclick=()=>advance(-10);$("next").onclick=()=>advance(10);
 $("go").onclick=()=>{if(!loaded)return;const t=Number($("jump").value);if(!Number.isFinite(t))return;selected=Math.max(0,Math.min(maxT,t));viewStart=selected-viewSpan*.2;clamp();redraw();detail();};
