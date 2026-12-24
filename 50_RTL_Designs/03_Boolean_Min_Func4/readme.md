@@ -1,5 +1,7 @@
 # 4-Variable Boolean Function Minimization
 
+**[View Interactive Waveform — Project 03](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=03)**
+
 A Verilog RTL implementation of a minimized **4-Variable Combinational Boolean Function** derived using Karnaugh Map (K-Map) simplification with don't-care conditions.
 
 ## Overview
