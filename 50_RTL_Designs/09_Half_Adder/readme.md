@@ -1,5 +1,7 @@
 # Half Adder
 
+**[View Interactive Waveform — Project 09](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=09)**
+
 A Verilog implementation of a **1-bit Half Adder** that computes the arithmetic sum and carry-out of two single-bit binary inputs.
 
 ## Overview
