@@ -28,22 +28,18 @@ Inspect committed `.vcd` waveforms in a browser without downloading GTKWave. The
 
 ### Beginner — Projects 01–20
 
-| No. | RTL Design Challenge | Opening Link |
-|---:|---|---|
-| 01 | 2:1 Multiplexer | [Open Project](./50_RTL_Designs/01_2to1_mux/readme.md) |
-| 02 | 8-Bit Even Parity Generator and Checker | [Open Project](./50_RTL_Designs/02_Parity_Gen_Chk/readme.md) |
-| 03 | Four-Variable Boolean Function Minimization | [Open Project](./50_RTL_Designs/03_Boolean_Min_Func4/readme.md) |
-| 04 | 1-to-4 Demultiplexer | [Open Project](./50_RTL_Designs/04_1to4_Demultiplexer/readme.md) |
-| 05 | Parameterized 4-to-1 Multiplexer | [Open Project](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer/readme.md) |
-| 06 | 2-to-4 Decoder with Active-High Enable | [Open Project](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable/readme.md) |
-| 07 | 8-to-3 Encoder with Invalid-Input Flag | [Open Project](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/readme.md) |
-| 08 | 8-to-3 Priority Encoder with Valid Output | [Open Project](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output/readme.md) |
-| 09 | Half Adder | [Open Project](./50_RTL_Designs/09_Half_Adder/readme.md) |
-| 10 | Full Adder Using Two Half Adders | [Open Project](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/readme.md) |
-| 11 | 4-Bit Ripple-Carry Adder | [Open Project](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder/readme.md) |
-| 12 | 4-Bit Magnitude Comparator | [Open Project](./50_RTL_Designs/12_4Bit_Magnitude_Comparator/readme.md) |
-| 13 | Parameterized N-Bit Adder/Subtractor with Signed Overflow | [Open Project](./50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/readme.md) |
-| 14 | 4-Bit Combinational ALU | [Open Project](./50_RTL_Designs/14_4Bit_Combinational_ALU/readme.md) |
+| No. | Project | Link | No. | Project | Link |
+|---:|---|:---:|---:|---|:---:|
+| 01 | 2:1 MUX | [Open](./50_RTL_Designs/01_2to1_mux/readme.md) | 11 | 4-Bit Ripple-Carry Adder | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder/readme.md) |
+| 02 | 8-Bit Parity Gen/Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk/readme.md) | 12 | 4-Bit Magnitude Comparator | [Open](./50_RTL_Designs/12_4Bit_Magnitude_Comparator/readme.md) |
+| 03 | Boolean Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4/readme.md) | 13 | N-Bit Adder/Subtractor + Overflow | [Open](./50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/readme.md) |
+| 04 | 1:4 DEMUX | [Open](./50_RTL_Designs/04_1to4_Demultiplexer/readme.md) | 14 | 4-Bit Combinational ALU | [Open](./50_RTL_Designs/14_4Bit_Combinational_ALU/readme.md) |
+| 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer/readme.md) | 15 | Not added | — |
+| 06 | 2:4 Decoder with Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable/readme.md) | 16 | Not added | — |
+| 07 | 8:3 Encoder + Invalid Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/readme.md) | 17 | Not added | — |
+| 08 | 8:3 Priority Encoder + Valid | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output/readme.md) | 18 | Not added | — |
+| 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder/readme.md) | 19 | Not added | — |
+| 10 | Full Adder (Two HAs) | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/readme.md) | 20 | Not added | — |
 
 **Projects 15–20:** Not yet committed. **Intermediate (21–40)** and **Advanced (41–50)** are planned roadmap stages.
 
