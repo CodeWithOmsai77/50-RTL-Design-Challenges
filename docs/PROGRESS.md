@@ -19,7 +19,7 @@ Update a project only after its RTL and testbench have been run and the results 
 | 11 | 4-Bit Ripple-Carry Adder (Structural) | Tested — review pending |
 | 12 | 4-Bit Magnitude Comparator | Tested — review pending |
 | 13 | Parameterized N-Bit Adder/Subtractor with Signed Overflow | Tested — review pending |
-| 14 | To be completed | Not started |
+| 14 | 4-Bit Combinational ALU | Tested — review pending |
 | 15 | To be completed | Not started |
 | 16 | To be completed | Not started |
 | 17 | To be completed | Not started |
@@ -68,6 +68,9 @@ Update a project only after its RTL and testbench have been run and the results 
 | 50 | To be completed | Not started |
 
 ## Verification Notes
+
+- **Project 14 — 4-Bit Combinational ALU:** The repository includes `alu.v`, `tb_alu.v`, `alu.vcd`, `alu.gtkw`, and a project README. The self-checking testbench enumerates all **16 × 16 × 8 = 2,048** two-state input/opcode combinations and compares result, carry/no-borrow flag, zero flag, and result MSB flag. The project README reports **2,048 passed, 0 failed**; this result is not independently rerun here. **Tested — review pending** because the implementation uses a custom opcode mapping (`101 = NOT A`, `110 = PASS A`) which differs from the workbook. The report describes the committed implementation, not strict workbook compliance.
+
 
 - **Project 01 — 2:1 Multiplexer:** Implementation is present. Keep the status as in progress until the self-checking verification and final review are complete.
 - **Project 02 — Parity Generator and Checker:** Testbench covers all 256 generator input values, all 512 checker input values, and 50 random data trials with valid-word, single-bit-flip, and two-bit-flip checks. Even parity detects odd numbers of flipped bits; two-bit errors can pass undetected, which is a limitation of single-bit parity.
