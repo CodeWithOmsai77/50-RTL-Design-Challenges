@@ -1,8 +1,8 @@
 # 50 RTL Design Challenges
 
 <p align="center">
-  <img src="https://img.shields.io/badge/RTL-Verilog--2001-FF4B4B?style=flat-square" alt="Verilog-2001 RTL" />
-  <img src="https://img.shields.io/badge/Testbench-SystemVerilog-2563EB?style=flat-square" alt="SystemVerilog testbench" />
+  <img src="https://img.shields.io/badge/HDL-Verilog%20%7C%20SystemVerilog-FF4B4B?style=flat-square" alt="Verilog and SystemVerilog RTL" />
+  <img src="https://img.shields.io/badge/Verification-Self--checking%20Testbenches-2563EB?style=flat-square" alt="Self-checking testbenches" />
   <img src="https://img.shields.io/badge/Simulation-Icarus%20Verilog%20%7C%20VVP-2563EB?style=flat-square" alt="Icarus Verilog and VVP" />
   <img src="https://img.shields.io/badge/Waveforms-GTKWave-orange?style=flat-square" alt="GTKWave" />
   <img src="https://img.shields.io/badge/Lint-Verilator-16A34A?style=flat-square" alt="Verilator" />
@@ -16,26 +16,36 @@ A hands-on collection of **50 RTL design challenges**, covering synthesizable Ve
 
 **Beginner:** 01–20 · **Intermediate:** 21–40 · **Advanced:** 41–50
 
+**14/50 project folders implemented** (Projects 01–14). This counts committed RTL/testbench folders, **not 14 independently verified designs**. The [progress tracker](./docs/PROGRESS.md) distinguishes reviewed, tested, and in-progress work.
+
 ## Interactive Waveform Viewer
 
 **[Open Interactive Waveform Viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)**
+
+Inspect committed `.vcd` waveforms in a browser without downloading GTKWave. The viewer discovers available trace files from the project folders; it **does not simulate RTL or prove functional correctness**. [How it works](./docs/waveform-viewer/README.md).
 
 ## Project Index
 
 ### Beginner — Projects 01–20
 
-| No. | Project | Link | No. | Project | Link |
-|---:|---|:---:|---:|---|:---:|
-| 01 | 2:1 MUX | [Open](./50_RTL_Designs/01_2to1_mux) | 11 | 4-Bit Ripple-Carry Adder | [Open](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder) |
-| 02 | 8-Bit Parity Gen/Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk) | 12 | 4-Bit Magnitude Comparator | [Open](./50_RTL_Designs/12_4Bit_Magnitude_Comparator) |
-| 03 | Boolean Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4) | 13 | N-Bit Signed Adder/Subtractor | [Open](./50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow) |
-| 04 | 1:4 DEMUX | [Open](./50_RTL_Designs/04_1to4_Demultiplexer) | — | — | — |
-| 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer) | — | — | — |
-| 06 | 2:4 Decoder with Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable) | — | — | — |
-| 07 | 8:3 Encoder with Invalid Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag) | — | — | — |
-| 08 | 8:3 Priority Encoder | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output) | — | — | — |
-| 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder) | — | — | — |
-| 10 | Full Adder (Two HAs) | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder) | — | — | — |
+| No. | RTL Design Challenge | Opening Link |
+|---:|---|---|
+| 01 | 2:1 Multiplexer | [Open Project](./50_RTL_Designs/01_2to1_mux/readme.md) |
+| 02 | 8-Bit Even Parity Generator and Checker | [Open Project](./50_RTL_Designs/02_Parity_Gen_Chk/readme.md) |
+| 03 | Four-Variable Boolean Function Minimization | [Open Project](./50_RTL_Designs/03_Boolean_Min_Func4/readme.md) |
+| 04 | 1-to-4 Demultiplexer | [Open Project](./50_RTL_Designs/04_1to4_Demultiplexer/readme.md) |
+| 05 | Parameterized 4-to-1 Multiplexer | [Open Project](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer/readme.md) |
+| 06 | 2-to-4 Decoder with Active-High Enable | [Open Project](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable/readme.md) |
+| 07 | 8-to-3 Encoder with Invalid-Input Flag | [Open Project](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/readme.md) |
+| 08 | 8-to-3 Priority Encoder with Valid Output | [Open Project](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output/readme.md) |
+| 09 | Half Adder | [Open Project](./50_RTL_Designs/09_Half_Adder/readme.md) |
+| 10 | Full Adder Using Two Half Adders | [Open Project](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/readme.md) |
+| 11 | 4-Bit Ripple-Carry Adder | [Open Project](./50_RTL_Designs/11_4Bit_Ripple_Carry_Adder/readme.md) |
+| 12 | 4-Bit Magnitude Comparator | [Open Project](./50_RTL_Designs/12_4Bit_Magnitude_Comparator/readme.md) |
+| 13 | Parameterized N-Bit Adder/Subtractor with Signed Overflow | [Open Project](./50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/readme.md) |
+| 14 | 4-Bit Combinational ALU | [Open Project](./50_RTL_Designs/14_4Bit_Combinational_ALU/readme.md) |
+
+**Projects 15–20:** Not yet committed. **Intermediate (21–40)** and **Advanced (41–50)** are planned roadmap stages.
 
 Detailed descriptions, specifications, RTL, testbenches, and waveforms are kept in each project's linked README. Project verification status is tracked separately in [docs/PROGRESS.md](./docs/PROGRESS.md); compilation alone does not establish functional correctness.
 
@@ -48,7 +58,7 @@ Each challenge follows this engineering workflow:
 1. **Specification analysis** — identify required behavior, interfaces, constraints, and assumptions.
 2. **Architecture** — determine the hardware structure before writing RTL.
 3. **Logic derivation** — prepare truth tables, Boolean equations, state diagrams, or timing expectations as applicable.
-4. **RTL implementation** — write synthesizable Verilog-2001 and keep simulation-only code out of the design.
+4. **RTL implementation** — write synthesizable Verilog/SystemVerilog as appropriate and keep simulation-only code out of the design.
 5. **Testbench development** — create an independent testbench with expected results derived separately from the DUT.
 6. **Compilation** — compile the RTL and testbench with the required language standard.
 7. **Simulation** — run the simulation using VVP and review PASS/FAIL results.
@@ -62,8 +72,8 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 
 | Tool | Purpose |
 |---|---|
-| Verilog-2001 | Synthesizable RTL design |
-| SystemVerilog | Testbench features where required |
+| Verilog | Synthesizable RTL design (current project sources use `.v`) |
+| SystemVerilog (IEEE 1800) | Extended RTL/testbench features supported by the simulator |
 | Icarus Verilog | RTL and testbench compilation |
 | VVP | Simulation execution |
 | GTKWave | VCD waveform inspection |
@@ -90,7 +100,10 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── 10_Full_Adder_From_Two_Half_Adder/
 │   ├── 11_4Bit_Ripple_Carry_Adder/
 │   ├── 12_4Bit_Magnitude_Comparator/
-│   └── 13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/
+│   ├── 13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/
+│   └── 14_4Bit_Combinational_ALU/
+├── 50 Designs Workbook/
+│   └── 50_RTL_Design_Challenges.pdf
 ├── challenges/
 │   └── README.md
 ├── docs/
@@ -100,20 +113,24 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── PROJECT_TEMPLATE.md
 │   ├── TOOL_COMMANDS.md
 │   ├── VERIFICATION_CHECKLIST.md
-│   └── WORKFLOW.md
+│   ├── WORKFLOW.md
+│   └── waveform-viewer/
+│       ├── README.md
+│       ├── index.html
+│       └── alu.vcd
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-Each project folder contains its RTL, testbench, README, and relevant simulation evidence.
+Each committed challenge folder includes RTL (`.v`), a testbench, project notes (`readme.md`), and, where available, a VCD waveform, GTKWave session (`.gtkw`), and screenshots. The browser viewer is hosted from `docs/waveform-viewer/`.
 
 ## Verification Criteria
 
 Before marking a challenge complete, check that:
 
 - The implementation follows the project specification.
-- The RTL is synthesizable and uses the required Verilog version.
+- The RTL is synthesizable and uses the selected Verilog/SystemVerilog language standard.
 - The testbench covers required operating conditions and relevant corner cases.
 - Expected results are calculated independently of the DUT.
 - The testbench automatically reports PASS/FAIL and an error count.
@@ -131,6 +148,8 @@ Progress is maintained in [docs/PROGRESS.md](./docs/PROGRESS.md). Project-level 
 
 Additional references:
 
+- [Interactive VCD waveform viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/)
+- [50 RTL design challenges workbook](./50%20Designs%20Workbook/50_RTL_Design_Challenges.pdf)
 - [RTL challenge workflow](./docs/WORKFLOW.md)
 - [Verification checklist](./docs/VERIFICATION_CHECKLIST.md)
 - [Tool commands](./docs/TOOL_COMMANDS.md)
