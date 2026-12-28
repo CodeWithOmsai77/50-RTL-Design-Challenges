@@ -1,0 +1,91 @@
+$date
+	Mon Dec 28 12:32:15 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_dlatch $end
+$var wire 1 ! q $end
+$var reg 1 " d $end
+$var reg 1 # en $end
+$var reg 1 $ expected $end
+$var integer 32 % i [31:0] $end
+$scope module DUT $end
+$var wire 1 " d $end
+$var wire 1 # en $end
+$var reg 1 ! q $end
+$upscope $end
+$scope task check $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 %
+x$
+1#
+1"
+1!
+$end
+#10000
+0!
+0"
+b1 %
+1$
+#20000
+1!
+1"
+b10 %
+0$
+#30000
+0!
+0"
+b11 %
+1$
+#40000
+1!
+1"
+b100 %
+0$
+#50000
+0!
+0"
+b101 %
+1$
+#60000
+1!
+1"
+b110 %
+0$
+#70000
+0!
+0"
+b111 %
+1$
+#80000
+1!
+1"
+b1000 %
+0$
+#90000
+0!
+0"
+b1001 %
+1$
+#100000
+0#
+b1010 %
+0$
+#110000
+1"
+#120000
+0"
+#130000
+1"
+#140000

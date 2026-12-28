@@ -1,0 +1,32 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Mon Dec 28 12:39:59 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/15_Level_Sensitive_D_Latch/dlatch.vcd"
+[dumpfile_mtime] "Mon Dec 28 12:32:15 2026"
+[dumpfile_size] 768
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/15_Level_Sensitive_D_Latch/dlatch.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-14.171928 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 78
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@420
+tb_dlatch.i
+@200
+-
+@28
+tb_dlatch.en
+@200
+-
+@28
+tb_dlatch.d
+@200
+-
+@29
+tb_dlatch.q
+[pattern_trace] 1
+[pattern_trace] 0
