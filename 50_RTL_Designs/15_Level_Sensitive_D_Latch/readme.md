@@ -15,6 +15,8 @@ The incomplete assignment in the RTL is **intentional**: it infers a level-sensi
 - [`dlatch.v`](./dlatch.v) — RTL
 - [`tb_dlatch.v`](./tb_dlatch.v) — self-checking transparency and hold tests
 - [`dlatch.vcd`](./dlatch.vcd) — simulation waveform
+
+**[View Project 15 interactive waveform](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=15)** — inspect `d`, `en`, `q`, and `expected` directly in your browser.
 - [`dlatch.gtkw`](./dlatch.gtkw) — GTKWave configuration
 
 ## Simulate
