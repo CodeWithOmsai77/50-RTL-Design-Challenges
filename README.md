@@ -16,7 +16,7 @@ A hands-on collection of **50 RTL design challenges**, covering synthesizable Ve
 
 **Beginner:** 01–20 · **Intermediate:** 21–40 · **Advanced:** 41–50
 
-**14/50 project folders implemented** (Projects 01–14). This counts committed RTL/testbench folders, **not 14 independently verified designs**. The [progress tracker](./docs/PROGRESS.md) distinguishes reviewed, tested, and in-progress work.
+**15/50 project folders implemented** (Projects 01–15). This counts committed RTL/testbench folders, **not 15 independently verified designs**. The [progress tracker](./docs/PROGRESS.md) distinguishes reviewed, tested, and in-progress work.
 
 ## Interactive Waveform Viewer
 
@@ -34,14 +34,14 @@ Inspect committed `.vcd` waveforms in a browser without downloading GTKWave. The
 | 02 | 8-Bit Parity Gen/Checker | [Open](./50_RTL_Designs/02_Parity_Gen_Chk/readme.md) | 12 | 4-Bit Magnitude Comparator | [Open](./50_RTL_Designs/12_4Bit_Magnitude_Comparator/readme.md) |
 | 03 | Boolean Minimization | [Open](./50_RTL_Designs/03_Boolean_Min_Func4/readme.md) | 13 | N-Bit Adder/Subtractor + Overflow | [Open](./50_RTL_Designs/13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/readme.md) |
 | 04 | 1:4 DEMUX | [Open](./50_RTL_Designs/04_1to4_Demultiplexer/readme.md) | 14 | 4-Bit Combinational ALU | [Open](./50_RTL_Designs/14_4Bit_Combinational_ALU/readme.md) |
-| 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer/readme.md) | 15 | Not added | — |
+| 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer/readme.md) | 15 | Level-Sensitive D Latch | [Open](./50_RTL_Designs/15_Level_Sensitive_D_Latch/readme.md) |
 | 06 | 2:4 Decoder with Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable/readme.md) | 16 | Not added | — |
 | 07 | 8:3 Encoder + Invalid Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/readme.md) | 17 | Not added | — |
 | 08 | 8:3 Priority Encoder + Valid | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output/readme.md) | 18 | Not added | — |
 | 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder/readme.md) | 19 | Not added | — |
 | 10 | Full Adder (Two HAs) | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/readme.md) | 20 | Not added | — |
 
-**Projects 15–20:** Not yet committed. **Intermediate (21–40)** and **Advanced (41–50)** are planned roadmap stages.
+**Projects 16–20:** Not yet committed. **Intermediate (21–40)** and **Advanced (41–50)** are planned roadmap stages.
 
 Detailed descriptions, specifications, RTL, testbenches, and waveforms are kept in each project's linked README. Project verification status is tracked separately in [docs/PROGRESS.md](./docs/PROGRESS.md); compilation alone does not establish functional correctness.
 
@@ -97,7 +97,8 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── 11_4Bit_Ripple_Carry_Adder/
 │   ├── 12_4Bit_Magnitude_Comparator/
 │   ├── 13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/
-│   └── 14_4Bit_Combinational_ALU/
+│   ├── 14_4Bit_Combinational_ALU/
+│   └── 15_Level_Sensitive_D_Latch/
 ├── 50 Designs Workbook/
 │   └── 50_RTL_Design_Challenges.pdf
 ├── challenges/
