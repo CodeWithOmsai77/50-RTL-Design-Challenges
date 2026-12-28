@@ -20,7 +20,7 @@ Update a project only after its RTL and testbench have been run and the results 
 | 12 | 4-Bit Magnitude Comparator | Tested — review pending |
 | 13 | Parameterized N-Bit Adder/Subtractor with Signed Overflow | Tested — review pending |
 | 14 | 4-Bit Combinational ALU | Tested — review pending |
-| 15 | To be completed | Not started |
+| 15 | Level-Sensitive D Latch | Tested — review pending |
 | 16 | To be completed | Not started |
 | 17 | To be completed | Not started |
 | 18 | To be completed | Not started |
@@ -92,3 +92,5 @@ Update a project only after its RTL and testbench have been run and the results 
 - **Project 12 — 4-Bit Magnitude Comparator:** `mag_com.v` implements a parameterized unsigned comparator with mutually exclusive `gt`, `eq`, and `lt` outputs. `tb_mag_com.v` iterates over both operands, computes expected results independently, waits `#10`, compares all outputs using `!==`, and counts errors. For default `WIDTH = 4`, the testbench covers **16 × 16 = 256 combinations** (120 greater-than, 16 equal, 120 less-than). The project README reports **256 passed**, with console and waveform screenshots committed. The full simulation has not been independently rerun here. **Tested — review pending** until the simulation evidence and workbook requirements are independently reviewed.
 
 - **Project 13 — Parameterized N-Bit Adder/Subtractor with Signed Overflow:** `addsub.v`, `tb_addsub.v`, and four screenshots are committed. The RTL uses signed operands and correct separate addition/subtraction expressions with sign-based overflow conditions. The testbench enumerates all **256 × 256 × 2 = 131,072** two-state input combinations at `WIDTH = 8`, with signed operands, an independent 32-bit integer reference result, range-based expected overflow, case inequality, and logical-OR mismatch checking. The user reports **131,072 passed and 0 failed** after fixing signed declarations; the simulation was not independently rerun here. The current RTL declares but does not use `modified_b`, so an explicitly shared adder datapath remains pending. Per-case FAIL messages are commented out in the committed testbench; overflow bounds +127/−128 are fixed to WIDTH=8, so other widths have not been verified. **Tested — review pending.**
+
+- **Project 15 — Level-Sensitive D Latch:** Committed `dlatch.v`, `tb_dlatch.v`, `dlatch.vcd`, `dlatch.gtkw`, and a concise project README. RTL intentionally infers an active-high transparent latch with no clock or reset. The testbench exercises 10 enabled data changes and 4 disabled hold checks using `q === expected`; the user supplied a GTKWave screenshot demonstrating transparency and hold behavior. The committed simulation has not been independently rerun here, and the testbench does not summarize an aggregate error count. **Tested — review pending.**
