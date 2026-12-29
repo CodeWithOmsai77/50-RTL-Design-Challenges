@@ -1,0 +1,36 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Tue Dec 29 06:21:41 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/16_D_Flip_Flop_with_Asynchronous_Reset/dff.vcd"
+[dumpfile_mtime] "Tue Dec 29 06:20:08 2026"
+[dumpfile_size] 773
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/16_D_Flip_Flop_with_Asynchronous_Reset/dff.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-12.942924 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 94
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@28
+tb_dff.clk
+@200
+-
+@28
+tb_dff.rst
+@200
+-
+@28
+tb_dff.d
+@200
+-
+@28
+tb_dff.q
+@200
+-
+@29
+tb_dff.expected
+[pattern_trace] 1
+[pattern_trace] 0
