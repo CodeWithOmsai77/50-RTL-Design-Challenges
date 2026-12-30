@@ -25,10 +25,7 @@ gtkwave sync_async.vcd
 **[Open interactive waveform](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/?project=17)**
 
 ## Screenshots
-
-<p align="center">
   <img src="images/Screenshot%202026-12-30%20113157.png" alt="Project 17 simulation screenshot" width="49%" />
-  <img src="images/Screenshot%202026-12-30%20113256.png" alt="Project 17 waveform screenshot" width="49%" />
-</p>
+  <img src="images/Screenshot%202026-12-30%20113256.png" alt="Project 17 waveform screenshot" width="100%" />
 
 **Note:** This implementation uses one module and 1-bit data. The workbook requires separate 4-bit `reg_sync_rst` and `reg_async_rst` modules plus a `reset_compare` wrapper; that expansion is pending.
