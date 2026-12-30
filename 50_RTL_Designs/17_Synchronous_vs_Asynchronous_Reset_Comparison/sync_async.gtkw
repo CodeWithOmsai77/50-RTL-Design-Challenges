@@ -1,0 +1,44 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Wed Dec 30 06:04:34 2026
+[*]
+[dumpfile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/17_Synchronous_vs_Asynchronous_Reset_Comparison/sync_async.vcd"
+[dumpfile_mtime] "Wed Dec 30 05:58:56 2026"
+[dumpfile_size] 1449
+[savefile] "/root/vlsi_workspace/50_RTL_Design_Challenge/50_RTL_Designs/17_Synchronous_vs_Asynchronous_Reset_Comparison/sync_async.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -27 -24
+*-14.275199 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 142
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@28
+tb_sync_async.clk
+@200
+-
+@28
+tb_sync_async.rst
+@200
+-
+@28
+tb_sync_async.seen_clk
+@200
+-
+@28
+tb_sync_async.q_sync
+@200
+-
+@28
+tb_sync_async.expected_sync
+@200
+-
+@28
+tb_sync_async.q_async
+@200
+-
+@29
+tb_sync_async.expected_async
+[pattern_trace] 1
+[pattern_trace] 0
