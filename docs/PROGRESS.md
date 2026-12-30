@@ -22,7 +22,7 @@ Update a project only after its RTL and testbench have been run and the results 
 | 14 | 4-Bit Combinational ALU | Tested — review pending |
 | 15 | Level-Sensitive D Latch | Tested — review pending |
 | 16 | D Flip-Flop with Asynchronous Reset | Tested — review pending |
-| 17 | To be completed | Not started |
+| 17 | Synchronous vs Asynchronous Reset Comparison | Tested — review pending |
 | 18 | To be completed | Not started |
 | 19 | To be completed | Not started |
 | 20 | To be completed | Not started |
@@ -96,3 +96,5 @@ Update a project only after its RTL and testbench have been run and the results 
 - **Project 15 — Level-Sensitive D Latch:** Committed `dlatch.v`, `tb_dlatch.v`, `dlatch.vcd`, `dlatch.gtkw`, and a concise project README. RTL intentionally infers an active-high transparent latch with no clock or reset. The testbench exercises 10 enabled data changes and 4 disabled hold checks using `q === expected`; the user supplied a GTKWave screenshot demonstrating transparency and hold behavior. The committed simulation has not been independently rerun here, and the testbench does not summarize an aggregate error count. **Tested — review pending.**
 
 - **Project 16 — D Flip-Flop with Asynchronous Reset:** Committed `dff.v`, `tb_dff.v`, `dff.vcd`, `dff.gtkw`, two screenshots and a project README. The RTL samples `d` on `posedge clk` and asynchronously clears `q` on `posedge rst`. The testbench drives two groups of six randomized data samples, applies reset, and compares `q` against a clock/reset-sensitive expected register using case inequality after a 1 ns delay. The simulation result and screenshot contents have not been independently confirmed here, and the testbench does not track an aggregate failure count. **Tested — review pending.**
+
+- **Project 17 — Synchronous vs Asynchronous Reset Comparison:** Committed `sync_async.v`, `tb_sync_async.v`, `sync_async.vcd`, `sync_async.gtkw`, two screenshots, and project README. The design uses a single module with two **1-bit** registers: `q_sync` changes only on a rising clock edge; `q_async` also clears on a rising reset edge. The testbench includes reference models, automatic comparisons, between-edge reset, reset across a clock edge, data changes and PASS/FAIL counters. Simulation and screenshots have not been independently rerun/reviewed here. **Workbook compliance pending:** requires separate `reg_sync_rst` and `reg_async_rst` 4-bit modules with `reset_compare` wrapper. **Tested — review pending.**
