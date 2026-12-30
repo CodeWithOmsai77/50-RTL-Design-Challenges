@@ -41,7 +41,7 @@ Inspect committed `.vcd` waveforms in a browser without downloading GTKWave. The
 | 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder/readme.md) | 19 | Not added | — |
 | 10 | Full Adder (Two HAs) | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/readme.md) | 20 | Not added | — |
 
-**Projects 18–20:** Not yet committed. **Intermediate (21–40)** and **Advanced (41–50)** are planned roadmap stages.
+**Projects 18–20:** Remaining beginner challenges. After Project 20, the plan is to pause for deeper digital-electronics, timing, and SystemVerilog study before starting Project 21. **Intermediate (21–40)** and **Advanced (41–50)** remain planned.
 
 Detailed descriptions, specifications, RTL, testbenches, and waveforms are kept in each project's linked README. Project verification status is tracked separately in [docs/PROGRESS.md](./docs/PROGRESS.md); compilation alone does not establish functional correctness.
 
@@ -153,7 +153,7 @@ Additional references:
 - [Verification checklist](./docs/VERIFICATION_CHECKLIST.md)
 - [Tool commands](./docs/TOOL_COMMANDS.md)
 - [Commit guidelines](./docs/COMMIT_GUIDELINES.md)
-- [Challenge directory guidance](./challenges/README.md)
+- [Project documentation template](./docs/PROJECT_TEMPLATE.md)
 
 ## Learning Objective
 
