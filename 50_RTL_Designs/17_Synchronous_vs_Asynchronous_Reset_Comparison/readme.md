@@ -31,4 +31,4 @@ gtkwave sync_async.vcd
   <img src="images/Screenshot%202026-12-30%20113256.png" alt="Project 17 waveform screenshot" width="49%" />
 </p>
 
-**Note:** The committed project uses one module and 1-bit data. The workbook specifies separate 4-bit synchronous/asynchronous register modules and a wrapper; that expansion is pending.
+**Note:** This implementation uses one module and 1-bit data. The workbook requires separate 4-bit `reg_sync_rst` and `reg_async_rst` modules plus a `reset_compare` wrapper; that expansion is pending.
