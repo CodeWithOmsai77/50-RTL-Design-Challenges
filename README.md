@@ -16,7 +16,7 @@ A hands-on collection of **50 RTL design challenges**, covering synthesizable Ve
 
 **Beginner:** 01–20 · **Intermediate:** 21–40 · **Advanced:** 41–50
 
-**16/50 project folders implemented** (Projects 01–16). This counts committed RTL/testbench folders, **not 16 independently verified designs**. The [progress tracker](./docs/PROGRESS.md) distinguishes reviewed, tested, and in-progress work.
+**17/50 project folders implemented** (Projects 01–17). This counts committed RTL/testbench folders, **not 17 independently verified designs**. The [progress tracker](./docs/PROGRESS.md) distinguishes reviewed, tested, and in-progress work.
 
 ## Interactive Waveform Viewer
 
@@ -36,12 +36,12 @@ Inspect committed `.vcd` waveforms in a browser without downloading GTKWave. The
 | 04 | 1:4 DEMUX | [Open](./50_RTL_Designs/04_1to4_Demultiplexer/readme.md) | 14 | 4-Bit Combinational ALU | [Open](./50_RTL_Designs/14_4Bit_Combinational_ALU) |
 | 05 | Parameterized 4:1 MUX | [Open](./50_RTL_Designs/05_Parameterized_4to1_Multiplexer/readme.md) | 15 | Level-Sensitive D Latch | [Open](./50_RTL_Designs/15_Level_Sensitive_D_Latch) |
 | 06 | 2:4 Decoder with Enable | [Open](./50_RTL_Designs/06_Decoder_2to4_With_Active_High_Enable/readme.md) | 16 | DFF with Asynchronous Reset | [Open](./50_RTL_Designs/16_D_Flip_Flop_with_Asynchronous_Reset) |
-| 07 | 8:3 Encoder + Invalid Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/readme.md) | 17 | Not added | — |
+| 07 | 8:3 Encoder + Invalid Flag | [Open](./50_RTL_Designs/07_Encoder_8to3_with_Invalid_Input_Flag/readme.md) | 17 | Synchronous vs Asynchronous Reset | [Open](./50_RTL_Designs/17_Synchronous_vs_Asynchronous_Reset_Comparison/readme.md) |
 | 08 | 8:3 Priority Encoder + Valid | [Open](./50_RTL_Designs/08_Encoder_8to3_with_Valid_Output/readme.md) | 18 | Not added | — |
 | 09 | Half Adder | [Open](./50_RTL_Designs/09_Half_Adder/readme.md) | 19 | Not added | — |
 | 10 | Full Adder (Two HAs) | [Open](./50_RTL_Designs/10_Full_Adder_From_Two_Half_Adder/readme.md) | 20 | Not added | — |
 
-**Projects 17–20:** Not yet committed. **Intermediate (21–40)** and **Advanced (41–50)** are planned roadmap stages.
+**Projects 18–20:** Not yet committed. **Intermediate (21–40)** and **Advanced (41–50)** are planned roadmap stages.
 
 Detailed descriptions, specifications, RTL, testbenches, and waveforms are kept in each project's linked README. Project verification status is tracked separately in [docs/PROGRESS.md](./docs/PROGRESS.md); compilation alone does not establish functional correctness.
 
@@ -99,7 +99,8 @@ A successful compilation or generated VCD file does not, by itself, demonstrate 
 │   ├── 13_Parameterized_NBit_Adder_Subtractor_with_Signed_Overflow/
 │   ├── 14_4Bit_Combinational_ALU/
 │   ├── 15_Level_Sensitive_D_Latch/
-│   └── 16_D_Flip_Flop_with_Asynchronous_Reset/
+│   ├── 16_D_Flip_Flop_with_Asynchronous_Reset/
+│   └── 17_Synchronous_vs_Asynchronous_Reset_Comparison/
 ├── 50 Designs Workbook/
 │   └── 50_RTL_Design_Challenges.pdf
 ├── challenges/
