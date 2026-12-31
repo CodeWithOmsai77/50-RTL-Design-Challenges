@@ -160,3 +160,50 @@ Additional references:
 The goal is to develop the ability to take an unfamiliar hardware specification, derive an implementation, write synthesizable RTL, construct an independent testbench, debug failures, and explain design and verification decisions without relying on a pre-written solution.
 
 > Understand the specification. Derive the logic. Write the RTL. Verify the behavior. Debug with evidence.
+
+
+---
+
+## Makefile — Run Any RTL Project
+
+The [root Makefile](./Makefile) provides a reusable interface for compiling, simulating, linting and viewing waveforms. You normally **do not need to update the Makefile for Project 18 or later**, provided new projects use the standard folder and testbench naming conventions.
+
+Run the commands from the **repository root**:
+
+~~~bash
+cd ~/vlsi_workspace/50_RTL_Design_Challenge
+git pull --ff-only origin main
+
+make list
+make compile PROJECT=17
+make test PROJECT=17
+make wave PROJECT=17
+make lint PROJECT=17
+make clean PROJECT=17
+~~~
+
+| Command | Action |
+|---|---|
+| `make list` | List available project directories |
+| `make compile PROJECT=17` | Compile RTL and testbench with Icarus Verilog |
+| `make test PROJECT=17` | Compile, simulate, save output log, and check common FAIL markers |
+| `make wave PROJECT=17` | Open generated VCD in Surfer; run `make test` first |
+| `make lint PROJECT=17` | Lint the RTL with Verilator |
+| `make clean PROJECT=17` | Delete generated build files for that project only |
+
+Replace `17` with another implemented project number (e.g. `PROJECT=18` when Project 18 is added). Short numbers like `PROJECT=1` are also supported.
+
+You may run the Makefile from **another folder** with `-C`:
+
+~~~bash
+make -C ~/vlsi_workspace/50_RTL_Design_Challenge test PROJECT=17
+~~~
+
+### Protecting existing files
+
+- Simulation products are written to `.build/<project-number>/`, **not into your existing project directories**. Project 17, for example, creates `.build/17/sim.out`, `.build/17/run.log` and a generated `.vcd`.
+- `make clean PROJECT=17` removes **only** `.build/17/`. Existing source code, committed VCD files and GTKWave layouts are unchanged.
+- The [interactive waveform viewer](https://codewithomsai77.github.io/50-RTL-Design-Challenges/waveform-viewer/) reads **committed VCD files from `50_RTL_Designs/<project-folder>/`**, not local `.build/` outputs. To publish a new waveform, copy its generated VCD into the corresponding project directory and explicitly commit it with `git add -f` because `*.vcd` is ignored by `.gitignore`.
+- Surfer layout files (`.surf.ron`) and GTKWave layouts (`.gtkw`) are optional; the browser viewer reads the waveform data from `.vcd`.
+- The Makefile checks common failure messages, **but absence of a FAIL string does not prove verification passed**. Review each testbench's summary and corner-case coverage.
+
